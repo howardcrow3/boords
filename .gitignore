@@ -1,0 +1,5 @@
+# Raw captures & authenticated artifacts contain live credentials/PII — never commit
+*.bundle.json
+boords-shell*.html
+boords-js/
+boords-apidocs*.html
