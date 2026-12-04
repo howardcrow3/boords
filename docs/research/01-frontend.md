@@ -44,8 +44,13 @@
 | `/library/{id}` , `/library/{id}/playground` | Asset library + playground |
 | `/checkout/{plan_name}` , `/checkout/{plan_name}/{frequency}`, `/checkout/credits`, `/checkout/hosted` | Billing |
 | `/settings/team/{id}` , `/settings/team/{id}/manage` | Team settings |
-| `/p/{slug}` | **Public storyboard share** |
-| `/s/{hashid}` , `/sc/{share_slug}` , `/b/{share_slug}` | Public script/short links |
+| `/p/{project_slug}` | Project share page (→ `/login` when sharing disabled; observed) |
+| `/s/{short_slug}` | **Public storyboard review — grid** (no auth; observed rendering) |
+| `/s/{short_slug}/frame/{n}` | Public review — frame zoom (observed: frame editor view for guests, "Made with" badge, comments visible) |
+| `/s/{short_slug}/player/{n}` | Public review — animatic |
+| `/sc/{share_slug}` , `/b/{share_slug}` | Public script/short links |
+| `/login` | Sign-in (email/password + **Google OAuth**; observed) |
+| `/billing/stripe` | Stripe-hosted billing (full page) |
 | `/activity/{hashid}`, `/archive/{hashid}`, `/characters/{hashid}`, `/people/{hashid}` | Misc views |
 | `/admin/{model}s/{id}`, `/admin/starters/{slug}`, `/admin/subscription/{userId}`, `/admin/team_memberships/{id}` | **Internal admin panel (shipped in the bundle)** |
 

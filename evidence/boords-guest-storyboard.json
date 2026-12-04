@@ -1,0 +1,423 @@
+{
+ "id": 2531774,
+ "document_name": "Alder: Left on the worktop (Demo)",
+ "slug": "oom8p1-alder-left-on-the-worktop-demo",
+ "short_slug": "oom8p1",
+ "permaslug": "oom8p1",
+ "password_protected": false,
+ "public_url": "https://app.boords.com/s/oom8p1",
+ "frame_fields": [
+  {
+   "id": "reference",
+   "label": "Label",
+   "isEnabled": true
+  },
+  {
+   "id": "voiceover",
+   "icon": "mic",
+   "label": "Voiceover",
+   "isEnabled": true
+  },
+  {
+   "id": "direction",
+   "icon": "action",
+   "label": "Action",
+   "isEnabled": true
+  },
+  {
+   "id": "Sh0tSz",
+   "icon": "camera",
+   "type": "dropdown",
+   "label": "Shot",
+   "options": [
+    {
+     "id": "extreme_wide",
+     "color": "blue",
+     "label": "Extreme wide"
+    },
+    {
+     "id": "wide_through_doorway",
+     "color": "green",
+     "label": "Wide through doorway"
+    },
+    {
+     "id": "over_the_shoulder",
+     "color": "yellow",
+     "label": "Over the shoulder"
+    },
+    {
+     "id": "reverse_angle",
+     "color": "orange",
+     "label": "Reverse angle"
+    },
+    {
+     "id": "profile",
+     "color": "purple",
+     "label": "Profile"
+    },
+    {
+     "id": "through_the_window",
+     "color": "pink",
+     "label": "Through the window"
+    },
+    {
+     "id": "low_angle",
+     "color": "red",
+     "label": "Low angle"
+    },
+    {
+     "id": "top-down_insert",
+     "color": "brown",
+     "label": "Top-down insert"
+    },
+    {
+     "id": "insert",
+     "color": "gray",
+     "label": "Insert"
+    },
+    {
+     "id": "packshot",
+     "color": "blue",
+     "label": "Packshot"
+    }
+   ],
+   "isEnabled": true,
+   "multiSelect": false
+  },
+  {
+   "id": "Ca5tLs",
+   "icon": "male",
+   "type": "dropdown",
+   "label": "Cast",
+   "options": [
+    {
+     "id": "alex",
+     "color": "orange",
+     "label": "Alex"
+    },
+    {
+     "id": "sam",
+     "color": "blue",
+     "label": "Sam"
+    },
+    {
+     "id": "sarah",
+     "color": "green",
+     "label": "Sarah"
+    },
+    {
+     "id": "leo",
+     "color": "yellow",
+     "label": "Leo"
+    }
+   ],
+   "isEnabled": true,
+   "multiSelect": true
+  },
+  {
+   "id": "S0undF",
+   "icon": "headphone",
+   "label": "Sound",
+   "isEnabled": true
+  },
+  {
+   "id": "SuperT",
+   "icon": "monitor",
+   "label": "Super",
+   "isEnabled": true
+  }
+ ],
+ "has_watermark": true,
+ "version_name": "Version 1",
+ "version_count": 1,
+ "has_frame_border": true,
+ "has_premium_features": false,
+ "has_comments_enabled": true,
+ "include_icons_in_pdf": true,
+ "include_frame_number_in_pdf": true,
+ "logo_url": "https://%2Fassets%2Fmade-with-boords-v2.jpg",
+ "include_version_number": true,
+ "frame_aspect_ratio": "16x9",
+ "include_label_text_in_output": true,
+ "is_trial": false,
+ "project": {
+  "id": 1356243,
+  "name": "Demo Project",
+  "slug": "e5xxwk-demo-project",
+  "owner": {
+   "type": "team",
+   "id": 1127811,
+   "name": "Howard Crow Team",
+   "user_id": 1128868,
+   "logo_url": null,
+   "role": "admin"
+  }
+ },
+ "is_player_showing_subtitles": false,
+ "is_player_looping": false,
+ "newest_version": "",
+ "hashid": "oom8p1",
+ "context": "presentation",
+ "preferences": {
+  "show_storyboard_duration": true
+ },
+ "versions": [
+  {
+   "id": 2531774,
+   "slug": "oom8p1-alder-left-on-the-worktop-demo",
+   "hashid": "oom8p1",
+   "parent_id": null,
+   "document_name": "Alder: Left on the worktop (Demo)",
+   "updated_at": "2026-12-04T01:30:33.703Z",
+   "created_at": "2026-11-29T07:53:49.418Z",
+   "version_number": 1,
+   "full_version_name": "Version 1"
+  }
+ ],
+ "version_number": 1,
+ "status": "review_needed",
+ "frames": [
+  {
+   "id": 32287571,
+   "large_image_url": "https://peacock.boords.com/default-examples/alder/7bc72670-dc20-4801-8e9e-2e1d5e238ec8-large.jpg?keep=true",
+   "thumbnail_image_url": "https://peacock.boords.com/default-examples/alder/7bc72670-dc20-4801-8e9e-2e1d5e238ec8-small.jpg?keep=true",
+   "storyboard_id": 2531774,
+   "duration": 3500,
+   "group_id": null,
+   "status": {
+    "type": "Approved",
+    "updated_by": "Ruth (client)"
+   },
+   "reference": null,
+   "voiceover": null,
+   "direction": null,
+   "field_data": {
+    "Ca5tLs": "sarah",
+    "S0undF": "Tape rips. Music in: plucked double bass, brushed snare.",
+    "Sh0tSz": "wide_through_doorway",
+    "direction": "Morning. Sarah lifts a new bottle of Alder out of an open delivery box on the kitchen island.",
+    "reference": "Box on the island",
+    "voiceover": "Every house has one bottle that wanders."
+   }
+  },
+  {
+   "id": 32287572,
+   "large_image_url": "https://peacock.boords.com/default-examples/alder/999d07f8-561b-4b01-ab5b-040c4bf17443-large.jpg?keep=true",
+   "thumbnail_image_url": "https://peacock.boords.com/default-examples/alder/999d07f8-561b-4b01-ab5b-040c4bf17443-small.jpg?keep=true",
+   "storyboard_id": 2531774,
+   "duration": 2000,
+   "group_id": null,
+   "status": null,
+   "reference": null,
+   "voiceover": null,
+   "direction": null,
+   "field_data": {
+    "Ca5tLs": "sarah",
+    "S0undF": "Pump click.",
+    "Sh0tSz": "insert",
+    "direction": "Sarah pumps once into her palm and works the lotion into the backs of her hands.",
+    "reference": "First pump"
+   }
+  },
+  {
+   "id": 32287573,
+   "large_image_url": "https://peacock.boords.com/default-examples/alder/f19d1812-c39f-4d73-b957-6478adff587b-large.jpg?keep=true",
+   "thumbnail_image_url": "https://peacock.boords.com/default-examples/alder/f19d1812-c39f-4d73-b957-6478adff587b-small.jpg?keep=true",
+   "storyboard_id": 2531774,
+   "duration": 2500,
+   "group_id": null,
+   "status": null,
+   "reference": null,
+   "voiceover": null,
+   "direction": null,
+   "field_data": {
+    "Ca5tLs": "alex,sarah",
+    "S0undF": "Front door shuts.",
+    "Sh0tSz": "low_angle",
+    "direction": "Alex, jacket on, picks the bottle up off the end of the island on her way out and pockets it. Sarah, at the sink, doesn't turn round.",
+    "reference": "Gone with Alex",
+    "voiceover": "ALEX: \"Borrowing this.\""
+   }
+  },
+  {
+   "id": 32287574,
+   "large_image_url": "https://peacock.boords.com/default-examples/alder/f3966dee-7a35-4682-a108-5cf9a88e32f9-large.jpg?keep=true",
+   "thumbnail_image_url": "https://peacock.boords.com/default-examples/alder/f3966dee-7a35-4682-a108-5cf9a88e32f9-small.jpg?keep=true",
+   "storyboard_id": 2531774,
+   "duration": 2500,
+   "group_id": null,
+   "status": null,
+   "reference": null,
+   "voiceover": null,
+   "direction": null,
+   "field_data": {
+    "Ca5tLs": "alex",
+    "S0undF": "Crossing beeps. Traffic.",
+    "Sh0tSz": "extreme_wide",
+    "direction": "From a window across the street, Alex crosses the road, rubbing lotion into her knuckles as she goes.",
+    "reference": "Over the crossing",
+    "voiceover": "By nine, it's three postcodes away."
+   }
+  },
+  {
+   "id": 32287575,
+   "large_image_url": "https://peacock.boords.com/default-examples/alder/eaf64599-a05c-4622-9590-de1faa29112b-large.jpg?keep=true",
+   "thumbnail_image_url": "https://peacock.boords.com/default-examples/alder/eaf64599-a05c-4622-9590-de1faa29112b-small.jpg?keep=true",
+   "storyboard_id": 2531774,
+   "duration": 2500,
+   "group_id": null,
+   "status": {
+    "type": "Approved",
+    "updated_by": "Ruth (client)"
+   },
+   "reference": null,
+   "voiceover": null,
+   "direction": null,
+   "field_data": {
+    "Ca5tLs": "alex,sam",
+    "S0undF": "Typing stops.",
+    "Sh0tSz": "over_the_shoulder",
+    "direction": "Alex stands the bottle by her monitor. At the desk opposite, Sam stops typing, rubs his dry knuckles and looks at it.",
+    "reference": "Spotted across the desk"
+   }
+  },
+  {
+   "id": 32287576,
+   "large_image_url": "https://peacock.boords.com/default-examples/alder/31769df8-a5c8-4737-b92c-e813a56e883b-large.jpg?keep=true",
+   "thumbnail_image_url": "https://peacock.boords.com/default-examples/alder/31769df8-a5c8-4737-b92c-e813a56e883b-small.jpg?keep=true",
+   "storyboard_id": 2531774,
+   "duration": 3000,
+   "group_id": null,
+   "status": {
+    "type": "In Progress",
+    "updated_by": "Callum (producer)"
+   },
+   "reference": null,
+   "voiceover": null,
+   "direction": null,
+   "field_data": {
+    "Ca5tLs": "sam,leo",
+    "S0undF": "Two pump clicks.",
+    "Sh0tSz": "profile",
+    "direction": "Sam pumps lotion into Leo's outstretched palm. Leo has already wheeled his chair over for it.",
+    "reference": "Down the row",
+    "voiceover": "Made for dry hands. Borrowed by everyone."
+   }
+  },
+  {
+   "id": 32287577,
+   "large_image_url": "https://peacock.boords.com/default-examples/alder/097e8d4d-c4f5-4e88-9a64-40ee6b869ddc-large.jpg?keep=true",
+   "thumbnail_image_url": "https://peacock.boords.com/default-examples/alder/097e8d4d-c4f5-4e88-9a64-40ee6b869ddc-small.jpg?keep=true",
+   "storyboard_id": 2531774,
+   "duration": 2000,
+   "group_id": null,
+   "status": null,
+   "reference": null,
+   "voiceover": null,
+   "direction": null,
+   "field_data": {
+    "Ca5tLs": "sarah",
+    "S0undF": "Music drops out. Tap drips once.",
+    "Sh0tSz": "top-down_insert",
+    "direction": "Late afternoon. Sarah reaches for the bottle and finds only the empty box.",
+    "reference": "An empty box"
+   }
+  },
+  {
+   "id": 32287578,
+   "large_image_url": "https://peacock.boords.com/default-examples/alder/e42eacbe-62e7-4f63-a33b-56ec2e5bfaac-large.jpg?keep=true",
+   "thumbnail_image_url": "https://peacock.boords.com/default-examples/alder/e42eacbe-62e7-4f63-a33b-56ec2e5bfaac-small.jpg?keep=true",
+   "storyboard_id": 2531774,
+   "duration": 2000,
+   "group_id": null,
+   "status": null,
+   "reference": null,
+   "voiceover": null,
+   "direction": null,
+   "field_data": {
+    "Ca5tLs": "sarah",
+    "S0undF": "Ringing tone.",
+    "Sh0tSz": "through_the_window",
+    "direction": "Sarah rings Alex, phone to her ear, eyebrows up.",
+    "reference": "The call",
+    "voiceover": "SARAH: \"Where's my hand cream?\""
+   }
+  },
+  {
+   "id": 32287579,
+   "large_image_url": "https://peacock.boords.com/default-examples/alder/01d60cca-9476-4628-880c-51f6a11dda8d-large.jpg?keep=true",
+   "thumbnail_image_url": "https://peacock.boords.com/default-examples/alder/01d60cca-9476-4628-880c-51f6a11dda8d-small.jpg?keep=true",
+   "storyboard_id": 2531774,
+   "duration": 2500,
+   "group_id": null,
+   "status": null,
+   "reference": null,
+   "voiceover": null,
+   "direction": null,
+   "field_data": {
+    "Ca5tLs": "alex,leo",
+    "S0undF": "Pump click. Music back in.",
+    "Sh0tSz": "reverse_angle",
+    "direction": "Alex answers at her desk, looking across at Leo, who is pumping the bottle into his own palm.",
+    "reference": "Leo has it",
+    "voiceover": "ALEX: \"It's safe.\""
+   }
+  },
+  {
+   "id": 32287580,
+   "large_image_url": "https://peacock.boords.com/default-examples/alder/55fa407d-deaf-400b-b41e-017412e2d59e-large.jpg?keep=true",
+   "thumbnail_image_url": "https://peacock.boords.com/default-examples/alder/55fa407d-deaf-400b-b41e-017412e2d59e-small.jpg?keep=true",
+   "storyboard_id": 2531774,
+   "duration": 2500,
+   "group_id": null,
+   "status": null,
+   "reference": null,
+   "voiceover": null,
+   "direction": null,
+   "field_data": {
+    "Ca5tLs": "sarah,alex",
+    "S0undF": "Box flaps open.",
+    "Sh0tSz": "over_the_shoulder",
+    "direction": "Next morning, Sarah unpacks a box of two and hands the second bottle straight to Alex.",
+    "reference": "One for each",
+    "voiceover": "One to keep. One to lose."
+   }
+  },
+  {
+   "id": 32287581,
+   "large_image_url": "https://peacock.boords.com/default-examples/alder/467d1140-d626-4e27-87e4-1a52dbb5e300-large.jpg?keep=true",
+   "thumbnail_image_url": "https://peacock.boords.com/default-examples/alder/467d1140-d626-4e27-87e4-1a52dbb5e300-small.jpg?keep=true",
+   "storyboard_id": 2531774,
+   "duration": 5000,
+   "group_id": null,
+   "status": {
+    "type": "In Progress",
+    "updated_by": "Callum (producer)"
+   },
+   "reference": null,
+   "voiceover": null,
+   "direction": null,
+   "field_data": {
+    "S0undF": "Music ends on a button.",
+    "Sh0tSz": "packshot",
+    "SuperT": "Alder. Good enough to go missing.",
+    "direction": "Packshot. The bottle stands on the worktop beside the open box, window light from the side.",
+    "reference": "Packshot on the worktop",
+    "voiceover": "Alder Daily Barrier Lotion. Moisture that lasts seventy-two hours."
+   }
+  },
+  {
+   "id": 32287583,
+   "large_image_url": "https://peacock.boords.com/uploads/1127811/images/551dec85-b7f7-4ea9-b71a-b889b8858c68-large.jpg",
+   "thumbnail_image_url": "https://peacock.boords.com/uploads/1127811/images/551dec85-b7f7-4ea9-b71a-b889b8858c68-small.jpg",
+   "storyboard_id": 2531774,
+   "duration": 2000,
+   "group_id": null,
+   "status": null,
+   "reference": null,
+   "voiceover": null,
+   "direction": null,
+   "field_data": null
+  }
+ ]
+}

@@ -109,14 +109,40 @@ Checkout UI routes: `/checkout/{plan}/{monthly|yearly}`, `/checkout/credits`, `/
 · `POST /settings/team/{team_id}/invite.json` · `POST /settings/team/{team_id}/invite/{membership_id}.json`
 · `GET /invitations/{id}/resend.json` · `GET /users/{id}`
 
-## Misc
+## Direct-download job API (server-side exports — doc 08) **S**
 
 | Method & path | Notes |
 |---|---|
-| `GET /api/features/{user_id}` **O** | feature matrix (doc 02) |
-| `GET /api/tokens/{team_id}` **O** | AI token balance (doc 02) |
-| `GET /api/learn/signals` **O** | product "learn" signals (analytics-ish) |
-| `GET /_version` **O** | client-side version check ("Checking for new version…") |
-| `GET /api/storyboards/{id}/library_assets?fields=image_url,thumbnail_url,id,filename,mention_handle,…` **O** | sparse-fieldset asset fetch for the editor |
-| `POST /pusher` **O** | Pusher server-side channel auth (doc 06) |
-| `GET /api/1/item/` **S** | unexplained legacy path |
+| `GET /storyboards/{short_slug}/download?delivery=direct[&project=after_effects\|premiere_resolve]` | start job → `{data:{id, attributes:{email}}}` |
+| `GET /storyboards/{short_slug}/download/{job_id}` | poll → `{data:{attributes:{status, url, filename, frames_done, frames_total}}}` |
+| `DELETE /storyboards/{short_slug}/download/{job_id}` | cancel |
+| `POST /storyboards/{short_slug}/download/{job_id}/email` | email the 24h link (keepalive; auto-fired on pagehide/timeout) |
+
+## Public (unauthenticated) share routes — guest review **O**
+
+Observed from a cookie-free (incognito) Chrome context, 2026-12-03:
+
+| Method & path | Notes |
+|---|---|
+| `GET /s/{short_slug}` **O** | public review page (grid); `…/frame/{n}` = zoom, `…/player/{n}` = animatic — same route family as internal but no auth needed when sharing is enabled |
+| `GET /s/{short_slug}.json` **O** | **public storyboard bootstrap** — sanitized payload (doc 05), no auth, no API key |
+| `GET /storyboards/{short_slug}/comments.json` **O** | public comments (guests read; "no account needed") |
+| `GET /coverpages/{storyboard_id}.json` **O** | public (guest fetch) |
+| `GET /storyboards/{storyboard_id}/audio.json` **O** | public (guest fetch) |
+| `GET /api/features/{owner_user_id}` **O** | fetched by the guest page with the **storyboard owner's** user id (feature context for the shared view) |
+| `GET /p/{project_slug}` **O** | project share — redirects to `/login` when the project isn't shared (`share_enabled:false` on the demo) |
+
+Password gating (static): `GET /storyboards/{id}/storyboard_password.json` +
+`…/storyboard_password/verify.json`; same pair for scripts. `password_protected` flag in the
+public payload (false on demo). Passphrase toggle is a paid feature (Solo badge in the share
+modal).
+
+## Auth (login/signup surface) **O/S**
+
+| Method & path | Notes |
+|---|---|
+| `GET /login` **O** | sign-in: email + password, "Keep me signed in", "Forgot password?", **Sign in with Google** (OAuth) |
+| `GET /signup` **S** | new account (onboarding flow — doc 02) |
+| `GET /teams/join?token={invite_token}` **S** | team join via invite |
+| `GET /resend_confirmation` **S** | email confirmation |
+| `GET /billing/stripe` **S** | **Stripe-hosted billing page** (billing_alert CTA "Manage Payment Method" links here) — payment provider confirmed Stripe |

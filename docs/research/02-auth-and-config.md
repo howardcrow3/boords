@@ -87,3 +87,53 @@ Free-plan demo storyboard ships 7 fields (demo exception).
 
 Free plan = **8 one-time image tokens**. One generation cost 1 (count 8→7 observed live;
 deducted at POST time, before the job completes).
+
+## 2026 plan tiers (static — bundle constants)
+
+```
+V2026_FREE_PLAN_SLUG   = "v2026_free"
+V2026_PLAN_SLUGS       = ["v2026_free", "v2026_solo", "v2026_pro", "v2026_team", "v2026_agency"]
+V2026_PAID_PLAN_SLUGS  = ["v2026_solo", "v2026_pro", "v2026_team", "v2026_agency"]
+```
+
+- The demo team's `plan_slug` is `v2026_free`; banner copy: `v2026_free: "Plan video
+  projects from script to sign-off →" / [Compare Plans]`.
+- The feature-matrix CTA uses `recommended_plan: "studio"` (marketing name) while code
+  checks the v2026 slugs — "studio" maps to the paid tier(s); UI copy references
+  "Professional" (MP4 upgrade: "Please upgrade to Professional plan…") and the trial state
+  slug is `"trialing"` (`StoryboardTeamPlanSlug === "trialing"` gates export sub-panels to
+  an upgrade screen). Legacy plan names also surface: `PlanTag` handles "Professional
+  Trial", "Workflow" (distinct color), Free; subscription statuses: active / past_due /
+  unpaid / trialing / canceled (+ paused/incomplete variants, `is_expired_trial`,
+  `freeloader`, `isProfessionalFree` states).
+- Other states observed: `newCustomerOffer` flyover (pricing), `Sale` flag in BoordsConfig,
+  `AiCouponId: "aicredits"`, `FirstMonthCouponId`, `billing_alert` ("[ACTION NEEDED] Please
+  complete your most recent payment" → `/billing/stripe`), `past_due_grace` (access
+  restricted on a date).
+
+## Billing provider (static)
+
+**Stripe**: `GET /billing/stripe` full-page route (billing management CTA target); checkout
+routes `/checkout/{plan_name}[/{monthly|yearly}]`, `/checkout/credits`, `/confirm/:plan/
+:frequency` (SPA "checkout" flyover with `plan_name`, `frequency`, promo `code` params);
+`/billing` = Stripe hosted (PlanTag click navigates there).
+
+## Login / signup surface (observed + static)
+
+- `/login`: email + password, "Keep me signed in", "Forgot password?", **"Sign in with
+  Google"** (OAuth). `/signup` + onboarding (below). Cookie session (Rails); per-account
+  `authentication_token` (doc 03); `ReboundSettings` (Postmark email-update widget) on the
+  account.
+- **Onboarding** (static, `enOnboarding`): step 0 = "Name Your Workspace" — picks the team
+  name + **branded subdomain** ("Enter your Company or team name to access Boords on a
+  secure, branded URL… Preview: {subdomain}.boords.com", placeholder "Pixar"); then quiz
+  steps: **role** (producer / elearning / filmmaker / student / other), **jtbd** multi-choice
+  (plan a video project / collaborate / present / feedback / animatics / sketch), **invite**
+  (add teammates), **start_with** (from scratch / …). Constant `signups = 5014` (signup
+  funnel id). Invite-join: `/teams/join?token={invite_token}` with a
+  `pre_signup_invitation` flyover ("{sender} has invited you to join {team}").
+
+## Subdomain (branding) — static
+
+`POST /api/subdomain/{team_id}` + `…/verify` (team `admin_domain` field). Paid feature
+(`subdomain`). Team name change flow = "Name Your Workspace" (onboarding step, reusable).

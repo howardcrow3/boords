@@ -153,3 +153,38 @@ categories per v1 spec: draft/in_progress/review_needed/changes_required/approve
 ## User notification (v1 spec)
 
 `user_notification` + `event` / `event_status` (activity feed; `status_change` payloads).
+
+## Public guest storyboard (`GET /s/{short_slug}.json`) **O**
+
+The unauthenticated review-page bootstrap (10.5KB on the demo; committed sample in
+`evidence/boords-guest-storyboard.json`). A **sanitized subset** of the internal model —
+note what is deliberately absent: no `generator_preferences`/`seed`/`layer_data`/
+`background_image_url`/denormalized note columns, no team internals.
+
+```
+{ id: 2531774, document_name, slug, short_slug, permaslug, hashid,
+  password_protected: false,
+  public_url: "https://app.boords.com/s/oom8p1",
+  has_watermark, has_premium_features, is_trial, context,
+  version_name, version_number, version_count, newest_version, versions[],
+  status: "review_needed",                        // category string (guest-visible)
+  frame_aspect_ratio,
+  has_frame_border, include_icons_in_pdf, include_frame_number_in_pdf,
+  include_version_number, include_label_text_in_output,
+  is_player_showing_subtitles, is_player_looping,
+  logo_url, has_comments_enabled,
+  preferences: { show_storyboard_duration: true },
+  frame_fields: [ …real array, NOT double-encoded… ],
+  project: { id, name, slug,
+             owner: { type: "team", id, name, user_id, logo_url, role: "admin" } },
+  frames: [ { id, large_image_url, thumbnail_image_url, storyboard_id,
+              duration, group_id, status, reference, voiceover, direction,
+              field_data } ] }                    // 12 slim frames
+```
+
+Guest page extra fetches (all 200, unauthenticated): `GET /storyboards/{short_slug}/comments.json`
+(comment model as in the internal capture), `GET /coverpages/{id}.json`,
+`GET /storyboards/{id}/audio.json`, `GET /api/features/{owner_user_id}`.
+UI: "Made with" (Boords) badge, comments visible, "2 COMMENTS" threads with client/producer
+users. `permaslug` = stable public slug (equals `short_slug` here; survives renames — the
+client re-fetches `/s/{permaslug}.json` on realtime invalidation).

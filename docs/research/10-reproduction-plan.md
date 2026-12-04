@@ -1,34 +1,48 @@
 # 10 — Reproduction plan
 
-## What the blueprint covers (as of 2026-12-02)
+## What the blueprint covers (as of 2026-12-03)
 
 | Area | State |
 |---|---|
 | Public API contract (v1) | **Complete** — 69 endpoints + 32 field-level schemas (OpenAPI committed), pagination/sync/status/role/rate-limit/error semantics documented |
-| Internal API surface | **~90%** — ~70 routes mapped with observed shapes; import/export/billing behaviors partially unobserved |
-| Data model | **~90%** — team/project/storyboard/frame/field/comment/asset/revision/token/comment shapes from live payloads; gaps: membership/invitation field details, notification detail, template content |
-| Frontend | **100% of the code** — all 36 app chunks (public CDN), route table, component map, editor UI layout |
+| Internal API surface | **~95%** — ~80 routes mapped with observed shapes incl. the server-side export job API + public guest routes; import/billing page internals unobserved |
+| Data model | **~95%** — all core entities incl. the **public guest model** (committed sample); gaps: membership/invitation field details, notification detail, template content, AE/Premiere deliverable internals |
+| Frontend | **100% of the code** — all 36 app chunks (public CDN), route table, component map, editor UI layout, export/share modal structures |
 | Realtime | **Complete** — 8 Pusher channel families + auth protocol observed; Yjs script collab identified |
 | AI pipeline | **~85%** — full generate/poll/apply protocol, model (`openai` / `gpt-image-2.5-flare`), revision model, token economy, mention system; open: full option lists (modes/styles/models/resolutions), sketch & image-to-image inputs |
-| Animatic | **~70%** — player architecture + audio.json; open: audio Lambda protocol (needs voiceover trigger) |
-| Exports | **~60%** — formats + chunk + endpoints known; PDF cover/footer JSON shapes partially known; no export executed yet |
-| Plans/gating | **Complete for Free** — 31-feature matrix + token economy; other plan tiers (name "studio" confirmed; full tier list not yet) |
+| Animatic | **~85%** — player + audio-upload protocol (20MB/13min, Lambda processing, ripple edit, subtitles, mismatch redistribution) + MP4 server-render flow; open: audio Lambda wire protocol, MP4 render API |
+| Exports | **~95%** — **PDF executed live (client-side, watermark verified)**; slides modal (PPTX locked / client ZIP); **server-side download-job API fully decoded** (start/poll/cancel/email); AE/Premiere/DOCX/XLSX protocols known; open: actual paid-format bytes |
+| Sharing | **~90%** — share modal (review link, reviewer emails, 5 permission + 10 appearance toggles, passphrase/defaults = paid), **public guest page + payload captured unauthenticated**, project-share gating observed; open: share_recipients member API, team-access tab |
+| Plans/gating | **Complete** — 2026 tier slugs (`v2026_free/solo/pro/team/agency`), 31-feature Free matrix, token economy, "studio"/"Professional"/trialing naming, Stripe billing |
 | Third parties | **Complete inventory** with ids |
 
-## Remaining gaps & how to close them
+## Gap log (state as of 2026-12-03)
+
+**Closed this session:**
+- **Exports** (was gap 1) — PDF executed live (client-side; watermark verified in output);
+  slides modal decoded (PPTX paid-locked, Images client-ZIP); the server-side
+  download-job API decoded in full (doc 08); AE/Premiere/DOCX/XLSX flows + gating mapped.
+- **Sharing** (was gap 2, mostly) — share modal fully mapped (link, reviewer emails,
+  permissions ×5, appearance ×10, paid passphrase/defaults); **public guest page + payload
+  captured unauthenticated** (incognito CDP context; `evidence/boords-guest-storyboard.json`
+  committed); project share `/p/{slug}` gating observed (→ login when off); Cloudflare
+  managed-challenge behavior characterized (blocks non-browser clients, passes real Chrome).
+- **Plan tiers** (was part of gap 4) — full 2026 slug list + naming map; Stripe confirmed.
+
+**Still open:**
 
 | # | Gap | Method | Mutating? |
 |---|---|---|---|
-| 1 | Exports: PDF/PPTX/XLSX execution + cover/footer/coverpages JSON shapes | Scenario: open Export menu per format, capture requests (PDF likely server-side) | No (files only) |
-| 2 | Sharing: public `/p/{slug}` + `/s/` pages (unauthenticated), share settings API, password gating | Enable sharing on the demo storyboard (one write), capture share-settings calls, fetch public pages without auth | One demo-setting write |
-| 3 | Settings pages: statuses CRUD, invites, API keys, notifications, subdomain, team members | Scenario: walk `/settings/team/…` pages, capture reads | No |
-| 4 | Billing: checkout page structure, plan tier list, credits flow | Scenario: visit `/checkout/*` (read-only) | No |
-| 5 | Audio Lambda: voiceover TTS protocol | Enter voiceover text in frame editor, trigger animatic audio render, capture Lambda call + `audio.json` | Writes demo-frame field |
-| 6 | Import pipeline: auto_detect → breakdown → detect_cast → integrate_cast | Craft a small test file (CSV/shotlist), run an import, capture the pipeline | Creates a test storyboard |
-| 7 | Auth flows: signup, 2FA, session/token mechanics | Fresh throwaway account through signup (user decision) | New account |
-| 8 | AI option lists: all styles/models/resolutions/modes | UI inspection of the model/style pickers (no generation needed) | No |
-| 9 | Internal `/admin/*` panel | Visit routes (permission-gated; likely 403/404 for non-staff) | No |
-| 10 | Template content (7 templates on the demo team) | Open `/templates/{hashid}` views / capture template payloads | No |
+| 1 | Settings pages: statuses CRUD, invites, API keys, notifications, subdomain, team members | Scenario: walk `/settings/team/…` pages, capture reads | No |
+| 2 | Billing: checkout page structure + per-plan pricing + credits flow | Scenario: visit `/checkout/*` (read-only) | No |
+| 3 | Audio Lambda wire protocol (voiceover TTS) + MP4 render API | Upload a small audio file to the demo animatic (or trigger TTS); capture Lambda + render job | Writes demo content |
+| 4 | Import pipeline: auto_detect → breakdown → detect_cast → integrate_cast | Craft a small test file (CSV/shotlist), run an import, capture the pipeline | Creates a test storyboard |
+| 5 | Auth flows: signup + onboarding, 2FA, session/token mechanics, Google OAuth exchange | Fresh throwaway account (user decision); Google OAuth needs a Google account | New account |
+| 6 | AI option lists: all styles/models/resolutions/modes (sketch, image-to-image inputs) | UI inspection of the frame-editor pickers (no generation needed) | No |
+| 7 | Internal `/admin/*` panel | Visit routes (permission-gated; likely 403/404 for non-staff) | No |
+| 8 | Template content (7 templates on the demo team: Commercial, Social Reels/Square/Portrait, Animation, …) | `/templates/{hashid}` views are Studio-gated on Free; payloads already partially captured (ids + field sets in dashboard capture) | No |
+| 9 | Paid export artifacts (PPTX/XLSX/AE/XML bytes) | needs a paid team — or infer from the client code (pptxgenjs/exceljs/classic AE script) | — |
+| 10 | share_recipients / team-access member APIs | Share modal TEAM ACCESS tab (member roles/invite) | No |
 
 ## Reproduction levels
 
