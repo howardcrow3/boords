@@ -1,0 +1,35 @@
+@font-face {
+  font-family: 'matter';
+  src: url('matter-regular-webfont.woff2') format('woff2'),
+    url('matter-regular-webfont.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: fallback;
+}
+
+@font-face {
+  font-family: 'matter';
+  src: url('matter-regularitalic-webfont.woff2') format('woff2'),
+    url('matter-regularitalic-webfont.woff') format('woff');
+  font-weight: normal;
+  font-style: italic;
+  font-display: fallback;
+}
+
+@font-face {
+  font-family: 'matter';
+  src: url('matter-medium-webfont.woff2') format('woff2'),
+    url('matter-medium-webfont.woff') format('woff');
+  font-weight: bold;
+  font-style: normal;
+  font-display: fallback;
+}
+
+@font-face {
+  font-family: 'abc_ginto_nordmedium';
+  src: url('abcgintonord-medium-webfont.woff2') format('woff2'),
+    url('abcgintonord-medium-webfont.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: fallback;
+}

@@ -1,0 +1,1574 @@
+{
+ "ai": {
+  "settings": {
+   "label": "Enable AI tools",
+   "detail": "(Required for Script Import and Boords Agent)",
+   "agentLabel": "Enable Boords Agent",
+   "generatorLabel": "Enable AI image generator"
+  },
+  "languageLabel": "Storyboard Language"
+ },
+ "common": {
+  "logo_toggle": {
+   "enabled": "Show Team logo on storyboard edit view",
+   "disabled": "Show Team logo on storyboard edit view",
+   "notices": {
+    "toggle_error": "Error saving preferences",
+    "toggle_success": "Changes saved"
+   }
+  },
+  "invite_form": {
+   "email_label": "Email address",
+   "teammate": {
+    "label": "User type",
+    "helpDoc": "Help doc",
+    "choose_dropdown": "Choose user type..."
+   },
+   "invite_to_project": {
+    "title": "Invite to project",
+    "description": "Will give access to all storyboards within this project",
+    "choose_dropdown": "Choose a project..."
+   },
+   "notices": {
+    "invalid_email": "No valid email addresses found",
+    "invalid_project": "Please select a project to invite these users to",
+    "invalid_user_type": "Please select a user type for these users"
+   },
+   "buttons": {
+    "compact": "Continue",
+    "skip": "Skip",
+    "full": "Send invitations",
+    "processing": "Sending..."
+   }
+  },
+  "shared_invite_link": {
+   "enabled_description": "Share this link with people you want to join your team. New members will be able to see all team storyboards.",
+   "toggle": {
+    "enabled": "Team invite link enabled",
+    "disabled": "Allow people to join your team with a private link"
+   },
+   "notices": {
+    "link_copied": "Link copied to clipboard",
+    "warning": "Unable to copy link",
+    "error": "Unexpected link copy error",
+    "toggle_saved": "Changes saved",
+    "toggle_error": "Error saving preferences"
+   }
+  }
+ },
+ "export": {
+  "downloadCta": "Download PDF",
+  "downloadStarted": "Please check your downloads folder",
+  "tooMuchtext": "To prevent text overlap, some frames moved to new pages. Try a layout with fewer frames per page.",
+  "pdf": {
+   "tip": {
+    "title": "Watch PDF export training video ↗"
+   },
+   "title": "Download PDF",
+   "titleGenerating": "Generating...",
+   "titleReady": "PDF Ready",
+   "errorMessage": "Something went wrong while generating your PDF",
+   "updateRequired": "Please choose a paid plan to export storyboards",
+   "pdfReadyTitle": "Your PDF is ready to download",
+   "pdfReadySubtitle": "Click the button below to download your PDF",
+   "funky": "PDF Looking Strange?",
+   "doneGoBack": "Back to export settings",
+   "generatingTitle": "Generating your PDF…",
+   "generatingSubtitle": "We're just creating your PDF for you. A download link will appear here when it's ready",
+   "startButton": "Export",
+   "documentSettings": "Document settings",
+   "framePage": "Content",
+   "frontCover": {
+    "title": "Prepare Your PDF",
+    "sidebarTitle": "Front cover",
+    "description": "Choose how to present your storyboard. Add a branded cover or export as-is.",
+    "useCoverBuilder": "Use PDF cover builder",
+    "useCustomCover": "Use custom front cover",
+    "useNoCover": "No front cover"
+   },
+   "backCover": {
+    "sidebarTitle": "Back cover"
+   },
+   "errors": {
+    "backCoverMerge": "Your back cover could not be added.",
+    "frontCoverMerge": "Your front cover could not be added.",
+    "preview": "Something went wrong while generating your preview",
+    "uploadLogo": "Something went wrong uploading your logo"
+   },
+   "upgrade": {
+    "title": "Upgrade Required",
+    "preview": "Download Preview",
+    "button": "Compare Plans"
+   },
+   "preflight": {
+    "contrast_one": "Frame {{frames}} contains text colours that may be hard to read on the chosen background.",
+    "contrast_other": "{{affectedFrames}} frames contain text colours that may be hard to read on the chosen background: frames {{frames}}."
+   },
+   "close": "Cancel"
+  },
+  "presentationImages": {
+   "title": "Export for PowerPoint, Keynote or Google Slides",
+   "frontCover": {
+    "sidebarTitle": "Front cover"
+   },
+   "backCover": {
+    "sidebarTitle": "Back cover"
+   },
+   "errorMessage": "Something went wrong while generating your slides",
+   "updateRequired": "Slide exports aren't available on the Free plan",
+   "pdfReadyTitle": "Your zip file is ready to download",
+   "pdfReadySubtitle": "Click the button below to download your slides",
+   "funky": "Images Looking Funky?",
+   "doneGoBack": "Back to Slide Export settings",
+   "generatingTitle": "Generating your zip file…",
+   "generatingSubtitle": "We're just creating your zip file for you. A download link will appear here when it's ready",
+   "startButton": "Export",
+   "documentSettings": "Footer settings",
+   "framePage": "Content",
+   "tip": {
+    "title": "Questions about slide exports?",
+    "link": "Watch our help video"
+   },
+   "format": {
+    "label": "Format",
+    "pptx": "PowerPoint",
+    "zip": "Images",
+    "pptxHint": "Editable text and images. Opens in PowerPoint, Keynote and Google Slides.",
+    "zipHint": "One PNG image per slide.",
+    "pptxLockedHint": "Available on paid plans. Editable text and images that open in PowerPoint, Keynote and Google Slides."
+   },
+   "exportButton": {
+    "pptx": "Export PowerPoint",
+    "zip": "Export images",
+    "upgrade": "Upgrade for PowerPoint"
+   },
+   "downloadPptx": "Download PowerPoint",
+   "downloadZip": "Download PNGs"
+  },
+  "script": {
+   "text": "Get voiceover, action, and a word count in one handy file",
+   "download_button": "Download .docx"
+  },
+  "spreadsheet": {
+   "text": "Get your storyboard images and text as a Google Sheets-compatible spreadsheet.",
+   "download_button": "Download .xlsx",
+   "image_column": "Include frame images",
+   "comments_column": "Include comments"
+  },
+  "images": {
+   "download_button": "Download ZIP file",
+   "preparing": "Preparing your ZIP file",
+   "preparing_hint": "It downloads as soon as it's ready, or we can email the link to {{email}} instead.",
+   "preparing_start": "Starting…",
+   "preparing_frames": "Adding frame {{done}} of {{total}}",
+   "preparing_zip": "Packing your ZIP file",
+   "email_instead": "Email me instead",
+   "cancel": "Cancel",
+   "download_ready": "Your ZIP file is ready",
+   "download_ready_hint": "Nothing there? Use the button below. The link works for 24 hours.",
+   "download_started": "Check your downloads folder.",
+   "download_again": "Download ZIP file",
+   "emailing": "We'll email you the link",
+   "emailing_hint": "We'll send it to {{email}} when your ZIP file is ready. The link works for 24 hours.",
+   "done": "Done",
+   "duplicate_labels": "Some frames in this storyboard have identical labels. This might lead to unexpected results:"
+  },
+  "file_names": {
+   "text": "Need specific filenames? Check the box below to use 'Label' fields.",
+   "label": "Use 'Label' as filename"
+  },
+  "after_effects": {
+   "text": "Get your animatic as an After Effects comp, with frame timings and sound. No plugin needed.",
+   "hint": "To open it, unzip and choose File > Scripts > Run Script File in After Effects.",
+   "download_button": "Download AE project"
+  },
+  "premiere_resolve": {
+   "text": "Get your animatic as a Premiere Pro or DaVinci Resolve timeline, with frame timings and sound.",
+   "hint": "Unzip, then import the .xml. When your editor asks for media, point it at the unzipped folder.",
+   "download_button": "Download XML timeline"
+  }
+ },
+ "loaders": {
+  "generic": "Loading…",
+  "storyboard": {
+   "options": "Loading options…"
+  },
+  "dashboard": "Loading storyboards...",
+  "payment": "Loading…",
+  "checkout": "Loading checkout…",
+  "comments": "Loading comments…",
+  "frameAssets": "Loading frames…",
+  "assets": "Loading assets…"
+ },
+ "counters": {
+  "comments_zero": "No comments",
+  "comments_one": "{{count}} comment",
+  "comments_other": "{{count}} comments",
+  "frame": "Frame {{number}}",
+  "replies_one": "{{count}} reply",
+  "replies_other": "{{count}} replies",
+  "selected_frames_one": "{{count}} frame selected",
+  "selected_frames_other": "{{count}} frames selected",
+  "unsaved_frames_one": "{{count}} unsaved frame",
+  "unsaved_frames_other": "{{count}} unsaved frames"
+ },
+ "warnings": {
+  "featureNotInPlan": "Not available on your current plan",
+  "newAppVersion": {
+   "title": "Boords update ready",
+   "body": "Get the latest features & fixes.",
+   "button": "Update",
+   "buttonUpdating": "Updating…",
+   "dismiss": "Dismiss"
+  },
+  "permission": {
+   "project": {
+    "rename_archive": "Sorry, you don't have permission to rename or archive this project. Please contact a Team admin"
+   },
+   "storyboard": {
+    "password_protect": "Upgrade Required"
+   }
+  }
+ },
+ "actions": {
+  "project": {
+   "new": "New Project",
+   "archive": "Archive project",
+   "rename": "Rename project"
+  },
+  "frames": {
+   "navigateToNext": "Next Frame",
+   "navigateToPrevious": "Previous Frame",
+   "duplicate": "Duplicate Frame ({{metaKey}} + d)",
+   "new": "New Frame",
+   "delete_one": "Delete Frame ({{metaKey}} +  ⌫)",
+   "delete_other": "Delete {{count}} Frames ({{metaKey}} +  ⌫)",
+   "delete_zero": "Delete (select a frame to delete it)",
+   "add_images": "Add images",
+   "replace": "Replace",
+   "animatic_button": "Animatic",
+   "export_shotlist": "Export Shot List",
+   "edit": "Edit (double-click)",
+   "status": "Frame status",
+   "set_status": "Set status",
+   "open_editor": "Open editor",
+   "upload_image": "Upload image",
+   "remove_image": {
+    "label": "Remove image",
+    "confirm": "Are you sure you want to remove this image?"
+   },
+   "transfer": "Transfer to a different storyboard",
+   "move_group": "Move group",
+   "move_other": "Move",
+   "group": "Group",
+   "ungroup_group": "Ungroup",
+   "ungroup_one": "Ungroup one",
+   "ungroup_other": "Ungroup",
+   "select_all": "Select all ({{metaKey}} + a)",
+   "deselect_all": "Deselect all ({{metaKey}} + shift + a)"
+  },
+  "storyboard": {
+   "formatting": "Text formatting help",
+   "tutorial": "Watch tutorial",
+   "present": "Present",
+   "share_short": "Share",
+   "download": "Download",
+   "duplicate": "Duplicate Storyboard",
+   "archive": "Archive Storyboard",
+   "move": "Move storyboard",
+   "share": "Share Storyboard"
+  },
+  "sidebar": {
+   "open": "Open sidebar",
+   "close": "Close sidebar"
+  },
+  "undo": "Undo ({{metaKey}}+z)",
+  "redo": "Redo ({{metaKey}}+shift+Z)"
+ },
+ "storyboard": {
+  "blankCanvas": {
+   "frames": {
+    "title": "Add Blank Frames",
+    "subtitle": "Create a new storyboard from scratch then customize it for your project",
+    "button": "Add Frames"
+   },
+   "images": {
+    "title": "Upload Images",
+    "subtitle": {
+     "withFilestack": "Drop images here to automatically create a storyboard",
+     "withoutFilestack": "Upload jpg, gif, png, or psd… or copy an image, then paste it anywhere on this page"
+    },
+    "button": "Choose Files"
+   }
+  },
+  "shotList": {
+   "label": "Shot list",
+   "button": "Shot list view",
+   "showComments": "Show comments column",
+   "hideComments": "Hide comments column"
+  },
+  "gridView": {
+   "label": "Storyboard",
+   "button": "Storyboard view"
+  },
+  "viewToggle": {
+   "ariaLabel": "Storyboard view"
+  },
+  "viewOptions": {
+   "button": "View options",
+   "generatorControls": "Show generator",
+   "showScript": "Show script",
+   "collapseAll": "Collapse all"
+  },
+  "versions": {
+   "currentVersion": "v{{currentVersionNumber}}",
+   "currentVersionWithTotal": "v{{currentVersionNumber}} of {{versionCount}}",
+   "updatedAt": "Updated {{ date, relative }}",
+   "delete": "Delete version",
+   "new": "New Version",
+   "creating": "Creating…",
+   "copyCommentsToggle": {
+    "label": "Copy Comments",
+    "tooltip": "Copy existing comments to new version."
+   },
+   "copyStatusesToggle": {
+    "label": "Copy Frame Statuses",
+    "tooltip": "Copy frame statuses - e.g. Approved, In Progress, etc - to new version."
+   }
+  },
+  "notifications": {
+   "changesSaved": "Changes saved",
+   "storyboardArchived": "Storyboard archived",
+   "storyboardDeleted": "Storyboard deleted",
+   "storyboardRestored": "Storyboard restored",
+   "versionArchived": "Version archived. Redirecting you to newest version...",
+   "creatingVersion": "Creating new version...",
+   "duplicating": "Duplicating storyboard...",
+   "redirecting": "Success! Redirecting...",
+   "frameFieldsCopied": "Frame fields copied!"
+  },
+  "errors": {
+   "create": "Could not create storyboard",
+   "duplicate": "Could not duplicate this storyboard",
+   "archive": "Could not archive storyboard",
+   "archiveVersion": "Could not archive this version",
+   "delete": "Could not delete storyboard",
+   "restore": "Could not restore the storyboard",
+   "copyFrameFields": "Could not copy frame fields",
+   "reload": "Could not reload this storyboard",
+   "saveOrDiscardImagesBeforeDisablingGenerator": "Save or discard generated images before turning off Generator view."
+  }
+ },
+ "frames": {
+  "errors": {
+   "fetch": "Error fetching storyboard",
+   "frameTextSave": "Unable to save frame text!",
+   "delete": "Could not delete this frame",
+   "group": "An error ocurred while grouping or ungrouping these frames",
+   "updateFrameTimings": "Could not update frame timings",
+   "clear": "Error clearing frame",
+   "new_one": "Error creating frame",
+   "new_other": "Error creating frames",
+   "upload": "Error uploading frame",
+   "uploadImage": "We couldn't upload your image",
+   "uploadFailed": "Upload failed",
+   "uploadFailures": {
+    "network": "Your image upload was interrupted before it finished. Other uploads may still work, so try this one again. If it keeps happening, a VPN, firewall or security software may be interrupting uploads.",
+    "timeout": "Your image took too long to upload. Try again with a smaller file or on a faster connection.",
+    "server": "Something went wrong on our side while saving your image. Please try again in a minute.",
+    "rateLimited": "You've uploaded a lot of images in a short time. Wait a minute, then try again.",
+    "tooLarge": "Your image is too large to upload. Images must be {{maxSize}} or smaller.",
+    "unauthorised": "Your session has expired. Reload the page, sign in again, then retry the upload.",
+    "forbidden": "A security check blocked your upload. Wait a few minutes and try again, or contact us if it keeps happening.",
+    "notFound": "We couldn't upload to this storyboard. Reload the page, and if it still doesn't work, check that you still have access to this team.",
+    "unreadable": "We couldn't open your image file. If it's in a cloud folder like iCloud, Dropbox or OneDrive, make sure it's downloaded to your computer, then try again."
+   },
+   "pickerUpload": "We couldn't upload {{fileName}}",
+   "imagePicker": "The image picker didn't open. Reload the page and try again.",
+   "parsingImage": "Could not read this image",
+   "genericSaving": "Error saving changes",
+   "replace": "Error replacing image",
+   "noFrameWithIndex": "Something went wrong trying to load frame {{frameIndex}}",
+   "invalidImageDrop": "Only JPG, PNG, GIF or PSD"
+  },
+  "status": {
+   "creating_record": "Creating frame",
+   "creating_crop": "Saving image",
+   "fetching": "Downloading image",
+   "generating_thumbnail": "Creating thumbnail",
+   "generating_image": "Generating image",
+   "reframing_image": "Reframing image"
+  },
+  "notifications": {
+   "duplicate": "Frame duplicated"
+  },
+  "blankFrames": {
+   "title": "Blank frames",
+   "dialogLabel": "Add blank frames",
+   "fewer": "Fewer frames",
+   "more": "More frames",
+   "frameSize": "Frame size",
+   "submit_one": "Add {{count}} frame",
+   "submit_other": "Add {{count}} frames"
+  }
+ },
+ "frameFields": {
+  "tooltipVoiceover": "Voiceover/Sound Notes",
+  "tooltip": "{{fieldName}}",
+  "newFieldInputPlaceholder": "Field {{number}}",
+  "editToggle": "Edit",
+  "editToggleActive": "Back",
+  "deleteConfirmation": "Are you sure you want to permanently delete this field?",
+  "create": "+ Add field",
+  "limitReached": "You can't add more than {{limit}} fields",
+  "templateHeading": "Frame fields",
+  "types": {
+   "text": {
+    "label": "Text",
+    "description": "Notes, dialogue, directions"
+   },
+   "date": {
+    "label": "Date",
+    "description": "A single day, like a shoot date"
+   },
+   "dropdown": {
+    "label": "Dropdown",
+    "description": "Pick from coloured options"
+   },
+   "checkbox": {
+    "label": "Checkbox",
+    "description": "A yes or no, like Approved"
+   }
+  },
+  "caption": {
+   "text": "Text",
+   "date": "Date",
+   "checkbox": "Checkbox",
+   "dropdown_one": "Dropdown · {{count}} option",
+   "dropdown_other": "Dropdown · {{count}} options",
+   "multiSelect_one": "Multi-select · {{count}} option",
+   "multiSelect_other": "Multi-select · {{count}} options"
+  },
+  "row": {
+   "edit": "Edit {{label}}",
+   "more": "More options for {{label}}",
+   "reorder": "Drag to reorder",
+   "hide": "Hide '{{label}}'",
+   "show": "Show '{{label}}'"
+  },
+  "menu": {
+   "edit": "Edit field",
+   "delete": "Delete field"
+  },
+  "popover": {
+   "name": "Name",
+   "type": "Type",
+   "selection": "Selection",
+   "single": "Single",
+   "multiple": "Multiple",
+   "options": "Options",
+   "addOption": "Add option",
+   "deleteField": "Delete field",
+   "changeIcon": "Change icon",
+   "builtInHelper": "Built-in fields stay as text, so exports and the API keep working.",
+   "textBlocked_one": "Clear this field on 1 frame to switch to Text.",
+   "textBlocked_other": "Clear this field on {{count}} frames to switch to Text."
+  },
+  "iconPicker": {
+   "search": "Search icons",
+   "suggested": "Suggested for “{{name}}”",
+   "noResults": "No icons match “{{query}}”",
+   "results_one": "1 result for “{{query}}”",
+   "results_other": "{{count}} results for “{{query}}”",
+   "browseHint": "Scroll for more groups"
+  },
+  "options": {
+   "optionN": "Option {{number}}",
+   "rename": "Rename {{label}}",
+   "reorder": "Drag to reorder {{label}}"
+  },
+  "deleteField": {
+   "title": "Delete “{{label}}”?",
+   "titleUnnamed": "Delete this field?",
+   "subtitle": "This will permanently delete this field on all storyboard versions.",
+   "confirm": "Delete field",
+   "cancel": "Cancel"
+  },
+  "deleteOption": {
+   "title": "Delete “{{label}}”?",
+   "subtitle_one": "1 frame uses this option. It will be removed from it.",
+   "subtitle_other": "{{count}} frames use this option. It will be removed from them.",
+   "confirm": "Delete option",
+   "cancel": "Cancel"
+  },
+  "typeChange": {
+   "title": "Change “{{label}}” to {{type}}?",
+   "confirm": "Change type",
+   "cancel": "Cancel",
+   "textToDate_one": "1 frame has a value. Values that aren't dates are hidden, and picking a date on a frame replaces its text.",
+   "textToDate_other": "{{count}} frames have a value. Values that aren't dates are hidden, and picking a date on a frame replaces its text.",
+   "textToCheckbox_one": "1 frame has a value. Text values are hidden, and ticking the box on a frame replaces its text.",
+   "textToCheckbox_other": "{{count}} frames have a value. Text values are hidden, and ticking the box on a frame replaces its text.",
+   "fromDropdown_one": "1 frame has a value. Options are kept, so switching back to Dropdown restores them.",
+   "fromDropdown_other": "{{count}} frames have a value. Options are kept, so switching back to Dropdown restores them.",
+   "toText_one": "1 frame has a value. It shows as plain text, like 2026-11-03 or true, until you switch back.",
+   "toText_other": "{{count}} frames have a value. They show as plain text, like 2026-11-03 or true, until you switch back.",
+   "textToDropdownNoOptions_one": "1 frame has text in this field, but it is longer than {{maxLength}} characters, so it can't become an option. The text stays hidden, and comes back if you switch back to Text.",
+   "textToDropdownNoOptions_other": "{{count}} frames have text in this field, but every value is longer than {{maxLength}} characters, so none can become an option. The text stays hidden, and comes back if you switch back to Text.",
+   "other_one": "1 frame has a value. Values that don't fit the new type are hidden, and come back if you switch back.",
+   "other_other": "{{count}} frames have a value. Values that don't fit the new type are hidden, and come back if you switch back."
+  },
+  "convert": {
+   "subtitle_one": "1 frame has text in this field. This value becomes an option, and the frame keeps its value:",
+   "subtitle_other": "{{count}} frames have text in this field. These values become options, and each frame keeps its value:",
+   "skipped_one": "1 frame keeps its text hidden, because it is longer than {{maxLength}} characters or past the {{maxOptions}}-option limit.",
+   "skipped_other": "{{count}} frames keep their text hidden, because it is longer than {{maxLength}} characters or past the {{maxOptions}}-option limit.",
+   "footer": "You can rename and recolour options afterwards.",
+   "confirm": "Convert to Dropdown",
+   "cancel": "Cancel"
+  },
+  "colours": {
+   "heading": "Colour",
+   "swatchLabel": "Colour: {{colour}}",
+   "deleteOption": "Delete option",
+   "names": {
+    "default": "Default",
+    "gray": "Grey",
+    "brown": "Brown",
+    "orange": "Orange",
+    "yellow": "Yellow",
+    "green": "Green",
+    "blue": "Blue",
+    "purple": "Purple",
+    "pink": "Pink",
+    "red": "Red"
+   }
+  },
+  "value": {
+   "chooseDate": "Choose a date",
+   "searchOrCreate": "Search or create…",
+   "helperSingle": "Select an option or create one",
+   "helperMulti": "Select as many as you like",
+   "noMatch": "No matching option",
+   "create": "Create",
+   "enterHint": "Enter",
+   "editOptions": "Edit options",
+   "clear": "Clear",
+   "today": "Today",
+   "previousMonth": "Previous month",
+   "nextMonth": "Next month",
+   "moreCount": "{{count}} more",
+   "removeOption": "Remove {{label}}",
+   "checkedLabel": "{{label}}: Yes",
+   "uncheckedLabel": "{{label}}: No"
+  },
+  "focusSummary": {
+   "heading": "Text",
+   "empty": "No label"
+  }
+ },
+ "frameEditor": {
+  "tabName": "Editor",
+  "saving": "Saving frame…",
+  "saved": "Frame {{frameName}} has been saved!",
+  "loading": {
+   "initialising": "Loading editor…",
+   "addingImage": "Adding image…",
+   "addingFrame": "Adding frame…",
+   "loadingBackground": "Loading background…",
+   "croppingImage": "Cropping image…"
+  },
+  "dialogs": {
+   "unsavedChanges": {
+    "title": "Save changes?",
+    "message": "Frame {{frameNumber}} has unsaved changes",
+    "discardButton": "Discard",
+    "cancelButton": "Cancel",
+    "saveButton": "Save"
+   },
+   "imageCrop": {
+    "message": "This will flatten all layers into a single image. Drawings and text will no longer be editable.",
+    "messageWithUnsavedChanges": "Your unsaved changes will be saved first. This flattens all layers into a single image — drawings and text will no longer be editable.",
+    "discardButton": "Discard",
+    "cancelButton": "Cancel",
+    "saveButton": "Save"
+   }
+  },
+  "overlays": {
+   "title": "Camera Movements",
+   "remove": "Remove Overlay",
+   "zoomOut": {
+    "title": "Zoom out",
+    "description": " Gives the impression of moving away from the subject"
+   },
+   "zoomIn": {
+    "title": "Zoom in",
+    "description": " Gives the impression of moving closer to the subject"
+   },
+   "tiltUp": {
+    "title": "Tilt up",
+    "description": " Effective in making a subject appear bigger or more significant"
+   },
+   "tiltDown": {
+    "title": "Tilt down",
+    "description": " Fit more in a frame, or make a subject appear less significant"
+   },
+   "panRight": {
+    "title": "Pan right",
+    "description": " Often used to follow characters in action"
+   },
+   "panLeft": {
+    "title": "Pan left",
+    "description": " Indicates moving the entire camera along a fixed point"
+   }
+  },
+  "toolbar": {
+   "mode": {
+    "draw": "Draw (B)",
+    "eraser": "Eraser (E)",
+    "select": "Select objects (V)",
+    "text": "Text (T)",
+    "shapes": "Shapes (S)"
+   },
+   "backgroundFill": {
+    "available": "Fill background",
+    "unavailable": "Background fill unavailable"
+   },
+   "removeBackground": "Remove background image",
+   "clear": "Clear frame\n(hold shift to remove background image)",
+   "onionSkin": {
+    "unavailable": "Onion skin not available",
+    "available": "Toggle onion skin (option + shift + 0)"
+   },
+   "flip-x": "Flip canvas horizontally",
+   "flip-y": "Flip canvas vertically",
+   "resizeAndCrop": "Resize & crop",
+   "transitions": "Camera moves",
+   "stock": "Stock images",
+   "forward": "Send forward",
+   "backward": "Send backward",
+   "delete": "Delete selection",
+   "align": {
+    "title": "Align selected item",
+    "middle": "Center align",
+    "horizontal": "Center horizontally",
+    "vertical": "Center vertically",
+    "top": "Center top middle",
+    "bottom": "Center bottom middle"
+   },
+   "arrangement": {
+    "left": "Align layers to left",
+    "horizontal": "Align layers to center",
+    "vertical": "Align layers to middle",
+    "right": "Align layers to right",
+    "top": "Align layers to top",
+    "bottom": "Align layers to bottom"
+   },
+   "textAlign": {
+    "left": "Left",
+    "center": "Center",
+    "right": "Right"
+   },
+   "shapes": {
+    "title": "Shapes",
+    "ellipse": "Circle (O)",
+    "rect": "Rectangle (R)",
+    "triangle": "Triangle",
+    "arrow": "Arrow (A)",
+    "straightBrush": "Line",
+    "hexagon": "Hexagon"
+   }
+  },
+  "errors": {
+   "dropError": "Could not import image",
+   "crop": "Something went wrong cropping the image",
+   "fontError": "Could not load the font {{fontName}}",
+   "uploadRateLimit": "You have reached the maximum allowed images uploaded for free users. Please try again in {{timeRange}} seconds or upgrade to one of our paid plans."
+  }
+ },
+ "player": {
+  "tabName": "Animatic",
+  "audio": {
+   "title": "Sound file",
+   "processingNotification": "Processing sound file…",
+   "processingCta": "Processing...",
+   "restartProcessing": "Restart",
+   "replace": "Replace",
+   "upload": "Choose file…",
+   "uploadCta": "Upload audio",
+   "addTrackCta": "Add audio track",
+   "uploadByDrop": "Drop file…",
+   "delete": "Remove",
+   "supportedFileTypes": "Supported file types: WAV, MP3, M4a, Aiff. Maximum file size: 20MB. Maximum duration: 13 minutes.",
+   "durationNotice": "Animatic duration will be set by the length of the sound file on upload. Current frame timings will be stretched to fit the new duration.",
+   "fileName": "Current file:",
+   "duration": "Duration:"
+  },
+  "download": {
+   "title": "Download as MP4",
+   "fetching": "Getting your animatic",
+   "updateRequiredTitle": "Upgrade for MP4 downloads",
+   "updateRequiredMessage": "Please upgrade to Professional plan to download animatics as MP4s.",
+   "error": "Something went wrong trying to load information for this Animatic.\nPlease try again later, or contact our support team.",
+   "processingTitle": "Rendering your MP4…",
+   "cancelProcessing": "Cancel render",
+   "download": "Download",
+   "createdFromNow": "Created <fromNow></fromNow>",
+   "regenerateHeader": "Made changes?",
+   "regenerateButton": "Start a new render",
+   "generateButton": "Start a new render",
+   "generateNotice": "An MP4 download link of your animatic will appear here",
+   "rendering": "Rendering..."
+  },
+  "frameDurationMismatch": {
+   "title": "Head's up!",
+   "message": "There is a mismatch between the length of your sound file and the durations of your frames, which Boords could not fix automatically. This can lead to unexpected issues (for example a broken MP4 Export).<br/><br/>You can fix this by <1>redistributing the frames</1>.",
+   "confirm": "This will delete the custom timing for all frames, and distribute them evenly along the duration of the animatic. Are you sure?"
+  },
+  "settings": {
+   "title": "Animatic settings",
+   "toggleTimeline": "Show thumbnails in timeline",
+   "rippleEdit": "Ripple edit mode",
+   "toggleLoop": "Loop playback",
+   "toggleSubtitles": "Show subtitles",
+   "duration": "Duration",
+   "durationDescription": "Set the total duration of the animatic",
+   "durationLocked": "Animatic duration is currently set by the length of the uploaded audio file. To manually set the duration of the animatic, please remove the audio file.",
+   "redistributeFrames": "Update",
+   "subtitlesFrom": "Subtitle source"
+  },
+  "errors": {
+   "cancelAnimatic": "Sorry, there was a problem cancelling your render",
+   "generate": "Sorry, there was a problem creating your MP4 file",
+   "audio": "We couldn't get your audio track due to an error",
+   "audioDurationExceeded": "Audio files must be 13 minutes or shorter.",
+   "audioProcessing": "We couldn't process this audio file. Please try a different export.",
+   "upload": "We couldn't upload your file due to an error",
+   "unsupportedAudio": "The audio file is unsupported on your system/browser",
+   "removeAudio": "We couldn't remove your audio due to an error"
+  }
+ },
+ "modals": {
+  "delete_comment": {
+   "title": "Delete Comment",
+   "description": "Are you sure? Hold shift next time to skip this confirmation."
+  },
+  "new_project": {
+   "title": "New Project",
+   "subtitle": "Use projects to organize your storyboards.",
+   "button": "Create Project",
+   "label": "Project Name",
+   "placeholder": "e.g. Brand Film or Product Explainer",
+   "team": "Which Team does this project belong to?",
+   "select_team_error": "Please select a team for your project"
+  },
+  "new_storyboard": {
+   "button": "Create Storyboard",
+   "placeholder": "e.g. {{name}} Storyboard",
+   "hide_options": "Hide",
+   "more_options": "More Options",
+   "labels": {
+    "storyboard_name": "Name",
+    "template": "Template",
+    "frame_size": "Image Dimensions",
+    "project": "Project",
+    "copy": "Copy Storyboard Settings"
+   }
+  },
+  "archive": {
+   "restored": "Project restored",
+   "unavailable": {
+    "title": "Archive unavailable",
+    "description": "Archived projects and storyboards are only accessible for paid plans.",
+    "button": "Upgrade now"
+   },
+   "empty": {
+    "storyboards": "When you archive a storyboard, it will appear here.",
+    "projects": "When you archive a project, it will appear here."
+   }
+  },
+  "move_storyboard": {
+   "button": "Move Storyboard",
+   "title": "Transfer storyboard to a different project"
+  },
+  "share_storyboard": {
+   "title": "Sharing URL",
+   "description": "Get feedback on your storyboard",
+   "label": "Passphrase",
+   "placeholder": "Choose a passphrase"
+  },
+  "user_permission": {
+   "title": "Unlock all Boords features",
+   "description": "Sign off the plan. Cut the reshoot.",
+   "button": "Upgrade now",
+   "link": "See all features",
+   "button_alt": "Compare Plans"
+  },
+  "limitReached": {
+   "cta": "View Plans & Pricing",
+   "seeAllPlans": "see all plans",
+   "newVersion": {
+    "featureName": "versioning",
+    "featureBenefit": "create new storyboard versions"
+   },
+   "comments": {
+    "featureName": "commenting",
+    "featureBenefit": "get feedback on storyboards"
+   },
+   "branding": {
+    "featureName": "unbranded sharing",
+    "featureBenefit": "share storyboards without watermarks"
+   },
+   "shareable": {
+    "featureName": "shareable storyboards",
+    "featureBenefit": "share storyboards online"
+   },
+   "mp4": {
+    "featureName": "MP4 exports",
+    "featureBenefit": "download animatics as MP4s"
+   },
+   "collaboration": {
+    "featureName": "collaboration",
+    "featureBenefit": "collaborate with teammates"
+   },
+   "password_protection": {
+    "featureName": "password protection",
+    "featureBenefit": "share storyboards securely"
+   },
+   "undefined": {
+    "featureName": "this feature",
+    "featureBenefit": "enable it"
+   },
+   "generic": {
+    "owner": {
+     "title": "Upgrade Required",
+     "description": "Your current plan does not support {{featureName}}. Please upgrade to {{featureBenefit}}.",
+     "cta": "Choose plan",
+     "href": "pricing"
+    },
+    "member": {
+     "title": "Upgrade Required",
+     "description": "This team's plan does not support {{featureName}. Please contact the account owner to request an upgrade."
+    }
+   },
+   "frame_fields": {
+    "owner": {
+     "title": "Upgrade Required",
+     "description": "Get custom frame fields, no watermarks, and much more..."
+    },
+    "member": {
+     "title": "Upgrade Required",
+     "description": "Custom Frame Fields are not supported on this team's plan."
+    }
+   },
+   "newStoryboard": {
+    "owner": {
+     "title": "Storyboard limit reached",
+     "description": "You've reached the {{limit}} storyboard limit on the {{plan}} plan.",
+     "cta": "See plans",
+     "href": "pricing"
+    },
+    "member": {
+     "title": "Storyboard limit reached",
+     "description": "This team has reached the plan limit of {{limit}} storyboards. Please either delete existing storyboards or contact your team owner to request an upgrade."
+    }
+   }
+  },
+  "share": {
+   "title": "Share with others",
+   "presentation_link": "Presentation Link",
+   "preview": "View Presentation",
+   "subdomain": {
+    "description": "Choose your company.boords.com sharing link ↗",
+    "href": "/settings/team/domain"
+   },
+   "subtitle": "{{document_name}} {{version_number}} of {{version_length}}",
+   "default_grid_view": "Default to grid view",
+   "share_as_animatic": "Share as animatic",
+   "animatic_help": "Animatics are animated storyboards - your storyboard frames are played in sequence, and can be accompanied by sound.",
+   "upgrade": "Upgrade required",
+   "hide_completed_comments": "Hide completed comments",
+   "show_frame_status": "Show frame statuses",
+   "frame_status_help": "Show frame statuses -  in progress, review needed, etc. - in the presentation view",
+   "guest_version_switch": "Guests can switch versions ",
+   "version_switch_help": "Allows guests to switch between versions of a storyboard (if more than one version exists)",
+   "newer_version": {
+    "description": "There is a newer version of this storyboard.",
+    "cta": "Go to latest version →"
+   },
+   "enable_comments": "Enable comments",
+   "share_with_version_number": "Guests can see version number",
+   "share_with_version_notification": "Guests can see newer version notification",
+   "share_with_version_notification_help": "Guests will see a badge indicating a newer version is available (if one exists)",
+   "share_with_word_count": "Guests can see word count"
+  },
+  "frame_limit": {
+   "title_paid": "Frame limit reached",
+   "description_paid": "Boords is designed to handle storyboards with up to {{frameLimit}} frames. Please consider creating a new storyboard if you need more space.",
+   "create_new_storyboard": "Create New Storyboard",
+   "title_unpaid": "Impressive Work!",
+   "description_unpaid": "You've reached the {{frameLimit}}-frame limit for Free storyboards. Upgrade to get:",
+   "features": [
+    {
+     "id": "frames",
+     "title": "More Frames",
+     "description": "Add hundreds of frames to your storyboards"
+    },
+    {
+     "id": "presentations",
+     "title": "Secure Presentations",
+     "description": "Share password-protected storyboards and animatics"
+    },
+    {
+     "id": "exports",
+     "title": "Multiple Export Formats",
+     "description": "Export to PDF, MP4, Excel, and more..."
+    }
+   ],
+   "description_unpaid_signoff": "Join thousands of creative directors, producers, and agencies who rely on Boords for pre-production sign-off.",
+   "upgrade_now": "Compare Plans",
+   "see_plans": "See all plans"
+  },
+  "paymentPaused": {
+   "notice": {
+    "title": "Subscription Paused",
+    "subtitle": "Your subscription to the {{plan}} plan is paused. It will automatically restart on {{pause_ends_at_pretty}}.",
+    "cta": {
+     "label": "Unpause Now"
+    },
+    "action": {
+     "label": "Manage Subscription"
+    }
+   },
+   "confirm": {
+    "title": "Confirm Subscription",
+    "subtitle": "By clicking the button below your subscription to the {{plan}} plan will restart with immediate effect.",
+    "cta": {
+     "label": "Yes, Restart My Subscription"
+    },
+    "action": {
+     "label": "Go Back"
+    }
+   }
+  },
+  "freeLockout": {
+   "producer": {
+    "title": "Upgrade Required",
+    "subtitle": "Discover how Boords empowers Producers with seamless storyboarding and client collaboration."
+   },
+   "creative_director": {
+    "title": "Upgrade Required",
+    "subtitle": "Experience how Boords helps Creative Directors streamline storyboarding and effortlessly manage their teams."
+   },
+   "founder": {
+    "title": "Upgrade Required",
+    "subtitle": "Boost productivity and client satisfaction with Boords' streamlined storyboarding and collaboration tools built for Studio Founders."
+   },
+   "elearning": {
+    "title": "Upgrade Required",
+    "subtitle": "Experience how Boords streamlines the creation and collaboration process for eLearning professionals."
+   },
+   "generic": {
+    "title": "Upgrade Required",
+    "subtitle": "Discover how Boords simplifies storyboarding and team collaboration for a smoother pre-production process."
+   },
+   "cta": {
+    "label": "Compare Plans",
+    "href": "/pricing"
+   },
+   "account": {
+    "label": "Manage account",
+    "href": "/billing"
+   }
+  },
+  "pastDueLockout": {
+   "title": "Payment Incomplete",
+   "subtitle": "We could not collect your latest payment for your {{planName}} subscription. We've saved your storyboards and projects. Please update your payment method to continue using Boords.",
+   "subtitleGraceEnded": "We haven't been able to collect payment for your {{planName}} subscription since {{pastDueSince}}. We've saved your storyboards and projects. Please update your payment method to continue using Boords.",
+   "restore": "Restore Account",
+   "contact": "I'm seeing this message in error",
+   "href": "/billing/stripe",
+   "cta": {
+    "label": "Update payment method",
+    "href": "/billing/stripe"
+   },
+   "account": {
+    "label": "Choose a plan",
+    "href": "/settings/billing/plan"
+   }
+  },
+  "paymentLockout": {
+   "title": "Account Suspended",
+   "subtitle": "Your {{planName}} subscription is marked as {{status}}. We could not collect payment for your subscription after several attempts. We've saved your storyboards and projects - please choose a plan to continue using Boords.",
+   "restore": "Restore Account",
+   "contact": "I'm seeing this message in error",
+   "href": "/settings/billing/plan",
+   "cta": {
+    "label": "Choose Plan",
+    "href": "/settings/billing/plan"
+   },
+   "account": {
+    "label": "Manage account",
+    "href": "/settings/billing/plan"
+   }
+  },
+  "sunsetLockout": {
+   "title": "{{plan}} Plan Sunset",
+   "subtitle": "The {{plan}} Plan is no longer supported. Please choose a new plan to continue using Boords.",
+   "cta": "Find out more",
+   "contact": "Contact support",
+   "href": "/settings/team/usage"
+  },
+  "expiredTrialLockout": {
+   "title": "Time to move beyond your trial...",
+   "subtitle": "Your storyboards are waiting. Choose the plan that fits your workflow and get to sign-off faster.",
+   "cta": {
+    "label": "Compare Plans",
+    "href": "/pricing"
+   },
+   "account": {
+    "label": "Manage account",
+    "href": "/settings/billing/plan"
+   }
+  }
+ },
+ "dashboard": {
+  "title": "Project Dashboard",
+  "goToDashboard": "Go to dashboard",
+  "projectDragHandle": "Drag this to reorder projects",
+  "notifications": {
+   "projectArchived": "Project archived",
+   "renamed": "Project name saved"
+  },
+  "newStoryboardButton": "New storyboard",
+  "errors": {
+   "itemOrder": "Error saving the order",
+   "projectOrder": "Error saving project order",
+   "scriptCreation": "Sorry, we couldn't create that script"
+  },
+  "tooltips": {
+   "personalProjectTab": "Private projects only you can access",
+   "teamProjectTab": "Collaborate with your teammates on projects"
+  }
+ },
+ "payment": {
+  "title": "Confirm location",
+  "subtitle": "This ensures we comply with your local tax regulations",
+  "placeholder": "Choose a Country…"
+ },
+ "formatting": {
+  "italic": "Italic (cmd+i)",
+  "bold": "Bold (cmd+b)",
+  "strikethrough": "Strikethrough",
+  "remove": "Remove formatting",
+  "createLink": "Add link (cmd+k)",
+  "unlink": "Remove link",
+  "textColor": "Text color",
+  "orderedList": "Numbered list",
+  "unorderedList": "Bulleted list"
+ },
+ "settings": {
+  "dashboard": "Home",
+  "newStoryboard": "New Storyboard",
+  "pricing": "Plans & pricing",
+  "accountSettings": "Settings",
+  "profile": "Email & profile",
+  "billing": "Billing & invoices",
+  "invitePeople": "Invite people",
+  "managePeople": "Manage team",
+  "connections": "Connections",
+  "domain": "Domain",
+  "usage": "Plan Usage",
+  "partnerProgram": "Partner program",
+  "help": "Help docs",
+  "videoTutorials": "Video tutorials",
+  "community": "Community",
+  "archive": "Archive",
+  "devPlanEditor": "Dev Plan Editor",
+  "logout": "Log out",
+  "sharingDefaults": {
+   "saved": "Sharing defaults saved",
+   "reset": "Sharing defaults reset"
+  },
+  "appearance": {
+   "label": "Theme",
+   "light": "Light",
+   "auto": "System",
+   "dark": "Dark",
+   "lightTooltip": "Light",
+   "autoTooltip": "System",
+   "darkTooltip": "Dark"
+  }
+ },
+ "login": {
+  "title": "Sign in",
+  "heading": "Welcome Back",
+  "forgotPassword": "Forgot password?",
+  "rememberMe": "Keep me signed in",
+  "button": "Sign in with email",
+  "google": "Sign in with Google"
+ },
+ "signup": {
+  "title": "Sign up",
+  "button": "Create account",
+  "terms": "I agree to the <terms>Terms of Service</terms>",
+  "is_marketing_opt_in": "I agree to receive news and product updates",
+  "email": "Email",
+  "name": "Full name",
+  "password": "Password",
+  "errors": {
+   "emailTaken": "Email has already been taken"
+  },
+  "confirmDialog": {
+   "title": "Review Terms to Sign Up",
+   "button": "Complete signup →",
+   "error": "Please agree to the terms"
+  },
+  "mustConfirmEmailDialog": {
+   "title": "Check your email",
+   "description": "We've sent a confirmation link to {{email}}. Please click the link to confirm your email address. ",
+   "button": "Send email again",
+   "wrongEmail": "Sign out"
+  }
+ },
+ "accounts": {
+  "resetPassword": {
+   "title": "Reset your password",
+   "button": "Send Reset Instructions",
+   "back": "Go back"
+  },
+  "changePassword": {
+   "title": "Change your password",
+   "heading": "Change your password",
+   "newPassword": "New password",
+   "confirmPassword": "Confirm your new password",
+   "button": "Submit",
+   "success": "Password updated"
+  },
+  "deleteAccount": {
+   "passwordHelp": "Enter your current password to confirm.",
+   "passwordAndCodeHelp": "Enter your current password and two-factor code to confirm.",
+   "googleHelp": "Because you sign in with Google, we'll email you a link to confirm that you want to delete your account.",
+   "linkHelp": "Confirm below to permanently delete your account. This cannot be undone.",
+   "emailSent": "We've sent a confirmation link to {{email}}. The link works for one hour.",
+   "currentPassword": "Current password",
+   "twoFactorCode": "Two-factor code",
+   "deleteButton": "Delete account",
+   "emailButton": "Email me a confirmation link"
+  },
+  "genericSuccess": "Settings updated"
+ },
+ "comments": {
+  "tooltips": {
+   "hide_completed_true": "Show completed comments on the Edit view. Change Presentation mode comment visibility in the Settings tab.",
+   "hide_completed_false": "Hide completed comments on the Edit view. Change Presentation mode comment visibility in the Settings tab",
+   "acknowledge": "Mark as complete",
+   "acknowledged": "Mark as incomplete",
+   "reply": "Reply",
+   "view_annotation": "View annotation"
+  },
+  "collapse_thread": "Collapse Thread",
+  "reply": "Reply",
+  "first_comment_info": "You'll see storyboard comments here. You can also share storyboards with guests to gather external feedback, no signup required. Just click 'Present', then copy the link.",
+  "empty_title": "Get feedback on your storyboard",
+  "learn": "Learn about commenting",
+  "no_comments_shareable": "No comments have been added to this storyboard yet.",
+  "no_comments": "Share a link to collect comments from clients and teammates — no account needed. All feedback stays in one place, so you always know where things stand.",
+  "no_frame_comments": "No comments yet…",
+  "watch_video": "Watch video",
+  "hidden_comments_notice": "This storyboard has hidden completed comments. Toggle 'Hide complete comments' in the menu above to show them.",
+  "hidden_comments_notice_shareable": "Completed comments are hidden on this share link.",
+  "comment_on_frame": "Comment",
+  "commenting_on": "Commenting on:",
+  "comments_disabled": "Commenting not enabled",
+  "commenting_on_old_storyboard": "A newer version of this storyboard exists. Switch to the latest version to add new comments.",
+  "edited": "Edited",
+  "storyboard_thread": {
+   "title": "Whole storyboard",
+   "intro": "Notes on the storyboard as a whole. For a single shot, comment on its frame.",
+   "placeholder": "Comment on the whole storyboard…"
+  },
+  "notifications": {
+   "saved": "Comment saved",
+   "updated": "Comment updated",
+   "deleted": "Comment deleted"
+  },
+  "errors": {
+   "fetch_failed": "We couldn't load the comments for this storyboard."
+  },
+  "share_panel": {
+   "button": "Comments",
+   "tab": "Comments",
+   "close": "Close comments"
+  }
+ },
+ "sidebar": {
+  "settings": {
+   "storyboard": {
+    "tab_title": "Settings",
+    "tab_caption": "Storyboard",
+    "title": "Storyboard Settings",
+    "show_duration_help": "Shows the duration of each frame as a text field, and total storybord duration next to the title. You can edit frame duration in the animatic view.",
+    "subtitle": "Choose information to track on each frame",
+    "include_label_text_in_edit_view": "Show frame labels while editing",
+    "include_label_text_in_output": "Show frame labels in output",
+    "include_label_text_in_output_elaboration": "This will show the \"label\" field in places like exported PDFs, Google Slides, and the presentation view",
+    "show_advanced_options": "Advanced",
+    "hide_advanced_options": "Hide advanced",
+    "show_icons": "Show icons",
+    "show_frame_no": "Show frame numbers",
+    "show_word_count": "Show word count",
+    "word_count_all_fields": "Use all fields in word count",
+    "word_count_all_fields_elaboration": "The default word count only uses the '{{wordCountSourceFieldLabel}}' field. Turn this on to count words in all active fields.",
+    "show_storyboard_duration": "Show duration",
+    "generator_view": "Generator view",
+    "generator_view_elaboration": "Enables the inline image generator for this storyboard.",
+    "copy_settings_from": "Copy settings from…",
+    "hide": "Hide",
+    "copy": "Copy",
+    "word_count_from": {
+     "title": "Word count",
+     "null": "Off",
+     "field": "{{fieldLabel}}",
+     "all": "All fields"
+    }
+   },
+   "activity": {
+    "tab_title_enabled": "Activity",
+    "tab_title_disabled": "Activity — only available on storyboards created after {{date}}",
+    "title": "Storyboard Activity",
+    "script_title": "Script Activity",
+    "script_subtitle": "View activity history for this script",
+    "no_activities": "No more activities…",
+    "no_activities_to_display": "No activities to display",
+    "load_more_activities": "Load more…",
+    "loading": "Loading activity…"
+   },
+   "comments": {
+    "tab_title": "Comments",
+    "title": "Comments",
+    "subtitle": "Manage feedback and notifications",
+    "tab_caption": "Comments",
+    "enable_comments": "Enable comments on this storyboard",
+    "hide_completed_editing": "Hide when editing",
+    "hide_completed_presenting": "Hide when presenting",
+    "allow_comments_in_old_versions": "Allow comments on previous versions",
+    "allow_storyboard_wide_comments": "Allow comments on the whole storyboard",
+    "allow_storyboard_wide_comments_help": "When off, nobody can start a new whole-storyboard comment. Existing ones stay, and replies still work.",
+    "show_comment_badge": "Show badges on frames with comments",
+    "send_notifications": "Notify team members about new comments",
+    "turn_off_comments": "Manage all notification settings in your <1>account</1>",
+    "turn_off_comments_email": "Comment notifications disabled for {{email}}",
+    "personal_notifications": "Notify me about new comments",
+    "receive_email": "To receive comment notifications, enable them in your <1>account settings</1>",
+    "notifications_settings_saved": "Notification preferences saved",
+    "notifications_settings_error": "Sorry, we couldn't save your preferences"
+   },
+   "script_editor": {
+    "tab_title": "Script Editor",
+    "loading_frames": "Loading frames…",
+    "no_frames": "No frames",
+    "create_frames_msg": "In order to use the script editor, create some frames in the window to the left.",
+    "add_new_lines": "Add new lines with a slash: ",
+    "save_script": "Save script",
+    "cancel": "Cancel",
+    "close": "Close",
+    "watch_video": "Watch video",
+    "download_script": "Download script with word count (.docx)",
+    "learn_script_editor": "Learn about the script editor",
+    "all": "All",
+    "all_title": "Show all fields",
+    "filter": "Filter:",
+    "icon_tooltip": "Focus on “{{label}}”",
+    "fieldHidden": "This field is hidden because of the storyboard settings"
+   }
+  }
+ },
+ "colourPicker": {
+  "saveColour": "Add colour to your favourites"
+ },
+ "imageLibrary": {
+  "tab_title": "Image Library",
+  "assets": "Assets",
+  "cameraMoves": "Camera Moves",
+  "illustrations": "Illustrations",
+  "text": "Text",
+  "ai": "Generate",
+  "stock": "Photos",
+  "icons": "Icons",
+  "powered_by": "Powered by",
+  "backgrounds": {
+   "tab": "BG",
+   "solid": "Solid Colors",
+   "gradients": "Gradients"
+  },
+  "shapes": {
+   "tab": "Shapes",
+   "title": "Add Shapes",
+   "subtitle": "Drag and drop shapes into your image"
+  },
+  "frames": {
+   "title": "Frames",
+   "empty": {
+    "title": "No frames",
+    "description": "When you add images to your storyboard, they will appear here"
+   }
+  },
+  "tooltips": {
+   "iconFinder": {
+    "title": "Icons & Illustrations",
+    "description": "Pictograms and sketch-style illustrations"
+   },
+   "uploads": {
+    "title": "Image assets",
+    "description": "Browse images from your team’s Asset Library and uploads from this project."
+   },
+   "frames": {
+    "title": "Frame Images",
+    "description": "Pull from any frame you've already made"
+   },
+   "photos": {
+    "title": "Stock Photos",
+    "description": "Royalty-free photos from Unsplash"
+   },
+   "backgrounds": {
+    "title": "Frame Backgrounds",
+    "description": "Solid colors, gradients, and patterns"
+   },
+   "cameraMoves": {
+    "title": "Camera Moves",
+    "description": "Arrows for pans, zooms, and tilts"
+   },
+   "shapes": {
+    "title": "Shapes",
+    "description": "Drop in basic lines and shapes"
+   },
+   "ai": {
+    "title": "Image Generator",
+    "description": "Turn a text prompt into a new image"
+   },
+   "playground": {
+    "title": "Playground",
+    "description": "Design reusable characters and references"
+   }
+  },
+  "deleteAsset": "Delete asset",
+  "cannotDeleteAsset": "Can not be deleted.\nThis item is either still uploading or it is still in use somewhere.",
+  "draggingAssetToGrid": "You can't drag these assets into the grid view, but it is possible to drag them into the frame editor",
+  "unsplash": {
+   "error": "We can't seem to get Stock images at the moment. It's possible our provider is having server issues. Check their status page at status.unsplash.com for more info.",
+   "loading": "Loading images…",
+   "no_results": "No results for '{{searchTerm}}'",
+   "placeholder": "Search 800,000+ Photos…",
+   "service_name": "Boords or Unsplash"
+  },
+  "errors": {
+   "upload": "We could not upload that asset",
+   "delete": "Something went wrong deleting this asset",
+   "fetchImageAssets": "Error loading image library",
+   "fetchFrameAssets": "Error loading storyboard images",
+   "replace": "Failed to replace frame"
+  },
+  "notifications": {
+   "assetCreated": "Asset created",
+   "assetDeleted": "Asset deleted"
+  }
+ },
+ "annotations": {
+  "buttonLabel": {
+   "available": "Add annotation to comment",
+   "upgradeRequired": "Upgrade to a paid plan to add annotations",
+   "unavailable": "Open the editor or animatic view to edit an annotation",
+   "close": "Close annotation editor",
+   "view": "Show annotation",
+   "hide": "Hide annotation"
+  },
+  "abandon": {
+   "title": "Unsaved changes",
+   "description": "Close comment and discard annotation?"
+  },
+  "preview": {
+   "title": "Viewing {{author}}'s annotation"
+  },
+  "delete": {
+   "button": "Remove this annotation from this comment",
+   "confirm": "Are you sure you want to remove this annotation?"
+  },
+  "toolbar": {
+   "select": "Select objects",
+   "draw": "Draw",
+   "arrow": "Arrow",
+   "straightBrush": "Line",
+   "eraser": "Eraser"
+  }
+ },
+ "teamManagement": {
+  "errors": {
+   "toggleProjectAccess": "Could not update access to one of your projects",
+   "resendInvitation": "Sorry, we couldn't resend that invitation",
+   "bulkInvite": "Could not invite users",
+   "rename": "Could not rename your team",
+   "nameTooShort": "Team name needs to be a minimum of {{count}} character",
+   "nameTooShort_plural": "Team name needs to be a minimum of {{count}} characters"
+  },
+  "notifications": {
+   "permissionsSaved": "Team permissions saved",
+   "projectPermissionsSaved": "Project permissions saved!",
+   "invitationsSent": "Invitations sent",
+   "sendingInvitations": "Sending invitations...",
+   "memberInvited": "Success! An invitation will be sent to {{email}}"
+  }
+ },
+ "sharedErrors": {
+  "unsupportedUpload": "File type \"{{fileType}}\" is not supported. Please upload {{formats}}.",
+  "fileSizeExceeded": "Files must be {{maxSize}} or smaller. Choose a smaller file and try again.",
+  "pasteMaxCharactersExceeded": "Could not paste because it would exceed the maximum length of {{maxLength}} characters.",
+  "realtime": "Not all realtime collaboration features are available because of an error. You will need to refresh to see changes made by other people.",
+  "uploadFailed": "Something went wrong uploading your file",
+  "unexpected": "Something went wrong. We’ve been notified and are looking into it. Please try again."
+ },
+ "shareable": {
+  "passwordProtected": {
+   "title": "This storyboard is password protected",
+   "passwordLabel": "Password",
+   "placeholder": "Enter password",
+   "submit": "Submit"
+  },
+  "newVersion": "Newer version available",
+  "unlock": {
+   "success": "Storyboard unlocked",
+   "error": "Incorrect password"
+  },
+  "password": {
+   "fetch": {
+    "error": "Sorry, we couldn't get the password for this storyboard"
+   },
+   "save": {
+    "error": "Sorry, there was a problem updating your password"
+   }
+  },
+  "empty": "This storyboard doesn't have any frames yet",
+  "scriptPasswordProtected": {
+   "title": "This script is password protected",
+   "passwordLabel": "Password",
+   "placeholder": "Enter password",
+   "submit": "Submit"
+  },
+  "scriptUnlock": {
+   "success": "Script unlocked",
+   "error": "Incorrect password"
+  }
+ },
+ "errorHandling": {
+  "retry": "Please try again later, or contact us if the problem persists",
+  "cdnChallenge": "Your request was blocked by a security check. Please wait a few minutes before reloading the page, or contact us if the problem persists",
+  "status": {
+   "0": "Please check your internet connection.",
+   "401": "Try to log in again",
+   "403": "You may not have access",
+   "408": "The request took too long to complete, {{service}} may be having some server issues.",
+   "422": "The data you supplied might not be valid",
+   "500": "{{service}} may be having some server issues.",
+   "503": "{{service}} may be having some server issues.",
+   "520": "{{service}} may be having some server issues.",
+   "525": "{{service}} may be having some server issues."
+  },
+  "method": {
+   "get": "Sorry, we could not complete your request",
+   "post": "Sorry, we could not save your changes",
+   "put": "Sorry, we could not save your changes",
+   "patch": "Sorry, we could not save your changes",
+   "delete": "Sorry, we could not save your changes"
+  }
+ },
+ "aspectRatios": {
+  "portrait": "Portrait (9:16)",
+  "landscape": "Landscape (16:9)",
+  "square": "Square (1:1)",
+  "social": "Social (4:5)",
+  "tv": "TV (4:3)",
+  "widescreen": "Widescreen (1.85:1)",
+  "anamorphic": "Anamorphic (2.40:1)"
+ },
+ "videoImport": {
+  "title": "Create GIF from video",
+  "subtitle": "Convert a video section into an animated GIF to use in your storyboard.",
+  "buttons": {
+   "trim": "Convert",
+   "delete": "delete this video and try again",
+   "upload": "Upload"
+  },
+  "gifPreview": "Preview",
+  "gifIsReady": "Your gif has been prepared. Press the upload button to continue",
+  "dropzone": "Drop a video here or <1>Choose video</1>",
+  "errors": {
+   "video": "Something went wrong loading the video file you uploaded"
+  },
+  "states": {
+   "uploading": "Uploading… ({{percentage}}%)",
+   "capturing": "Capturing frames… ({{percentage}}%)",
+   "finishing": "Finishing…",
+   "palette": "Creating palette…",
+   "rendering": "Rendering GIF",
+   "finishedUploading": "Done!"
+  }
+ },
+ "scriptEditor": {
+  "notifications": {
+   "updatesSaved": "Script updates saved!",
+   "noChanges": "No updates to commit"
+  },
+  "errors": {
+   "saveFailed": "Something went wrong trying to save your script updates"
+  }
+ },
+ "errorBoundary": {
+  "header": "Please refresh your browser",
+  "default": "We've detected an unexpected error on this page. To make sure you don't lose any future work, please refresh your browser.\n\nOur development team have been notified, and are looking into the cause of the problem. If the issue persists, please contact us via the chat icon.",
+  "withNewVersion": "**The version of Boords you are running is outdated**, and it has caused an an error loading this part of the application. Please press the reload button below.",
+  "cta": "Reload page"
+ },
+ "fullScreenErrors": {
+  "shared": {
+   "possibleCauses": [
+    "An Ad Blocking plugin is preventing access to Boords",
+    "A VPN or Firewall is restricting access",
+    "Your internet connection has briefly dropped-out"
+   ],
+   "serverIssueNotice": "We're very sorry for any inconvenience caused, and hope to be back up and running as soon as possible. Please check back a little later."
+  },
+  "dashboard": {
+   "status0": {
+    "title": "Sorry, something is preventing us from loading your dashboard",
+    "subtitle": "Don't worry, your projects and storyboards are still safe! There's just something stopping us from fetching them, likely one of the following. Please check them, then try again."
+   },
+   "status4xx": {
+    "title": "Sorry, we couldn't load your dashboard",
+    "subtitle": "Please contact us via the chat icon in the bottom right corner and we'll help you as soon as we can"
+   },
+   "status5xx": {
+    "title": "Sorry, we're having trouble fetching your dashboard",
+    "subtitle": "We're experiencing a temporary issue with our server which means we can't load your projects and storyboards just now. We have been notified of the error, and The Boords Team are working on a fix."
+   }
+  },
+  "storyboard": {
+   "status0": {
+    "title": "Sorry, something is preventing us from loading this storyboard",
+    "subtitle": "Don't worry, your storyboard is still safe! There's just something stopping us from loading it, likely one of the following:"
+   },
+   "status4xx": {
+    "title": "Storyboard not found",
+    "subtitle": "Perhaps the URL has changed since you last edited it?"
+   },
+   "status5xx": {
+    "title": "Sorry, we're having trouble fetching your storyboard",
+    "subtitle": "We're experiencing a temporary issue with our server which means we can't load your storyboard just now. The Boords Team are aware and are working on a fix."
+   }
+  },
+  "cta": {
+   "reload": "I've checked these, reload the page",
+   "goToDashboard": "Go to Dashboard",
+   "goToStatus": "Go to Status Page"
+  }
+ }
+}

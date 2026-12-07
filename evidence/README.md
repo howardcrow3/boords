@@ -7,6 +7,9 @@ Committed artifacts (clean, no credentials):
 | `boords-openapi.json` | Public API v1 spec (OpenAPI 3.0.1, 264KB) as fetched 2026-12-02 from `https://app.boords.com/openapi/latest.json` |
 | `js-bundle-inventory.md` | All 36 app chunks: filenames, sizes, public re-fetch URLs |
 | `boords-guest-storyboard.json` | **Public, unauthenticated** guest payload `GET /s/oom8p1.json` (10.5KB) as fetched 2026-12-03 from a cookie-free Chrome context — the review-page bootstrap model (doc 05). No credentials/PII (verified). |
+| `boords-i18n-en.json` | Complete extracted `en` UI dictionary from the entry chunk (34 sections, 1,036 leaf strings) — the authoritative label/tooltip/empty-state/error catalog (doc 11). Extracted 2026-12-06 from `reactapp-nitr7ps2.js`. No PII (verified). |
+| `boords-theme-vars-dark.json` | 181 computed design tokens (live dark theme, 2026-12-06) — doc 12. |
+| `boords-fonts.css` | Webfont face declarations (`fonts.boords.com/blackbird/fonts.css`): Matter (3 faces) + ABC Ginto Nord Medium — doc 12. |
 
 ## Kept local only — never commit
 

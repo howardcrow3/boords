@@ -1,6 +1,6 @@
 # 10 — Reproduction plan
 
-## What the blueprint covers (as of 2026-12-03)
+## What the blueprint covers (as of 2026-12-06)
 
 | Area | State |
 |---|---|
@@ -8,6 +8,7 @@
 | Internal API surface | **~95%** — ~80 routes mapped with observed shapes incl. the server-side export job API + public guest routes; import/billing page internals unobserved |
 | Data model | **~95%** — all core entities incl. the **public guest model** (committed sample); gaps: membership/invitation field details, notification detail, template content, AE/Premiere deliverable internals |
 | Frontend | **100% of the code** — all 36 app chunks (public CDN), route table, component map, editor UI layout, export/share modal structures |
+| UX / design / IA | **Specified** (2026-12-06) — behavior spec for every surface (doc 11), complete design-token inventory: 181 live dark vars + light block + fonts + motion constants (doc 12), object/identity/route IA (doc 13), full configuration catalog incl. Free-plan limits (doc 14). Remaining: settings-page *internals* and checkout pages (live walks — open gaps 1–2) |
 | Realtime | **Complete** — 8 Pusher channel families + auth protocol observed; Yjs script collab identified |
 | AI pipeline | **~85%** — full generate/poll/apply protocol, model (`openai` / `gpt-image-2.5-flare`), revision model, token economy, mention system; open: full option lists (modes/styles/models/resolutions), sketch & image-to-image inputs |
 | Animatic | **~85%** — player + audio-upload protocol (20MB/13min, Lambda processing, ripple edit, subtitles, mismatch redistribution) + MP4 server-render flow; open: audio Lambda wire protocol, MP4 render API |
@@ -16,7 +17,7 @@
 | Plans/gating | **Complete** — 2026 tier slugs (`v2026_free/solo/pro/team/agency`), 31-feature Free matrix, token economy, "studio"/"Professional"/trialing naming, Stripe billing |
 | Third parties | **Complete inventory** with ids |
 
-## Gap log (state as of 2026-12-03)
+## Gap log (state as of 2026-12-06)
 
 **Closed this session:**
 - **Exports** (was gap 1) — PDF executed live (client-side; watermark verified in output);
