@@ -88,7 +88,7 @@ Free-plan demo storyboard ships 7 fields (demo exception).
 Free plan = **8 one-time image tokens**. One generation cost 1 (count 8→7 observed live;
 deducted at POST time, before the job completes).
 
-## 2026 plan tiers (static — bundle constants)
+## 2026 plan tiers (static — bundle constants; pricing observed live 2026-12-09)
 
 ```
 V2026_FREE_PLAN_SLUG   = "v2026_free"
@@ -96,6 +96,23 @@ V2026_PLAN_SLUGS       = ["v2026_free", "v2026_solo", "v2026_pro", "v2026_team",
 V2026_PAID_PLAN_SLUGS  = ["v2026_solo", "v2026_pro", "v2026_team", "v2026_agency"]
 ```
 
+**Full pricing (observed on `/billing`)** — Monthly | Yearly toggle, yearly = "Save 33%":
+
+| Plan | Monthly | Seats | Positioning (exact copy) | Headline features | AI images/mo |
+|---|---|---|---|---|---|
+| Free | $0 | 5 members, 5 active storyboards | "Plan video projects from script to sign-off →" | 8 one-time AI credits, watermarked exports | — |
+| **Solo** | $39 | 1 user | "For a producer or director working on their own. Just you + unlimited clients" | Unlimited storyboards and scripts; animatics and version history | 250 |
+| **Pro** | $75 | 5 users | "For a small studio team sharing work with its clients. 5 users + unlimited clients" | Everything in Solo; "Your team edits together, live" | 1,000 |
+| **Team** | $125 | 10 users | "For studios that control what each client sees. 10 users + unlimited clients" | Everything in Pro; client-hidden comments; project-level permissions | 2,000 |
+| **Agency** | $250 | 30 users | "For larger studios running work for many clients at once. 30 users + unlimited clients" | Everything in Team; team onboarding call; priority support | 3,000 |
+
+- **Free plan limits (observed on `/settings/team/usage` "Plan limits")**: Team members
+  **5** (1 of 5 used), Active storyboards **5** (1 of 5 used); plus 8 one-time AI tokens
+  and image-upload rate limiting (doc 11 §6.4).
+- **Per-feature plan gates (observed live)**: Two-Factor Authentication = "Upgrade to
+  **Team**" ("…an additional layer of security for you and your team."); Storyboard
+  Templates = "Upgrade to **Team** to create and reuse storyboard templates." (the
+  feature-matrix CTA name is `studio`; the UI copy names the actual tier).
 - The demo team's `plan_slug` is `v2026_free`; banner copy: `v2026_free: "Plan video
   projects from script to sign-off →" / [Compare Plans]`.
 - The feature-matrix CTA uses `recommended_plan: "studio"` (marketing name) while code
@@ -111,12 +128,30 @@ V2026_PAID_PLAN_SLUGS  = ["v2026_solo", "v2026_pro", "v2026_team", "v2026_agency
   complete your most recent payment" → `/billing/stripe`), `past_due_grace` (access
   restricted on a date).
 
-## Billing provider (static)
+## Billing provider (observed 2026-12-09 + static)
 
-**Stripe**: `GET /billing/stripe` full-page route (billing management CTA target); checkout
-routes `/checkout/{plan_name}[/{monthly|yearly}]`, `/checkout/credits`, `/confirm/:plan/
-:frequency` (SPA "checkout" flyover with `plan_name`, `frequency`, promo `code` params);
-`/billing` = Stripe hosted (PlanTag click navigates there).
+**Stripe, via hosted payment links** (no card form anywhere in the app):
+
+- `/billing` — in-app billing page: current plan + the 4 plan cards (table above); each
+  "Get {Plan}" button → `/checkout/v2026_{plan}/{monthly|yearly}` (both frequencies
+  linked; the frequency is **required** in the URL — `/checkout/v2026_solo` without it
+  renders "Invalid Plan — The plan you've selected is not available. See all plans").
+- `/checkout/v2026_{plan}/{monthly|yearly}` — **redirects to a Stripe-hosted payment
+  link**: `https://checkout.stripe.com/g/pay/cs_live_…` (live-mode Checkout Session,
+  obfuscated client ref in the URL fragment). Stripe page shows: "Subscribe to Boords
+  {Plan}", price, "Billed monthly/yearly", Subtotal, **promo "Apply"**, "Tax — Enter
+  address to calculate", "Total due today", "Eligible for a refund", "Powered by Stripe",
+  Terms/Privacy/Refunds.
+- Supporting endpoints (observed): `GET /api/billing/customer` (Stripe customer),
+  `GET /api/billing/plan/v2026_{plan}/{frequency}` (plan detail for checkout),
+  `GET /api/dashboard/team/{id}` on the checkout page (usage context).
+- `/billing/stripe` — Stripe-hosted customer portal for existing customers (billing
+  management CTA target).
+- Other checkout routes: `/checkout/credits` (AI token top-ups; `AiCouponId:
+  "aicredits"`), `/checkout/hosted`, `/confirm/:plan/:frequency` (SPA "checkout" flyover
+  with `plan_name`, `frequency`, promo `code` params).
+- Profile page collects **Country of Residence** ("Name & Tax Information") — tax
+  jurisdiction for Stripe.
 
 ## Login / signup surface (observed + static)
 

@@ -171,26 +171,56 @@ Five steps after signup (i18n `enOnboarding` + step components):
 
 ---
 
-## 3. Dashboard (O + S)
+## 3. Dashboard (O — re-captured 2026-12-09; the app was redesigned since Dec 2–3)
 
 **Purpose** team/project overview. **Title** "Project Dashboard" (S).
 **Entry** home after login; `/` route.
-**Elements**
-- **Projects sidebar/list** — draggable ("Drag this to reorder projects" handle);
-  order persisted server-side (error copy "Error saving project order")
-- **Project row** — name, storyboard count, hover actions (rename — permission-gated
-  per §1.3, archive, view)
-- **Tabs**: Personal projects ("Private projects only you can access") vs Team projects
-  ("Collaborate with your teammates on projects")
-- **New storyboard button** → §4
-- Notifications toasts: "Project archived", "Project name saved"
+
+**Left rail** (O): team switcher (H avatar, "Switch to Howard Crow Team"), nav:
+**Home · Assets · Activity · Team · Archive**; bottom: pointer/help icons,
+"What's new?" trigger, avatar (account menu, §10). Team-level views:
+- `Home` — `/` (below)
+- `Assets` — `/library/{teamHashid}` ("Asset Library — Images shared across your
+  team's projects.") tabs **Playground | Library** (Playground requires
+  `team.ai_image_generator_enabled`); Library: "All images {n}", **FOLDERS** with
+  defaults **Props / Locations / Characters / Unfiled** + "New folder", "Filter images
+  by name or tag", sort "Date created"
+- `Activity` — `/activity/{teamHashid}` ("Team Activity — View activity history for
+  this team."; 30-day default window; events like "Howard Crow created Untitled Script
+  in Demo Project — November 28, 2026 at 11:53:49 PM"; API `GET /api/teams/{id}/events`)
+- `Team` — `/people/{teamHashid}` ("ACTIVE TEAM MEMBERS (1) • SEATS USED (1/5)";
+  "Invite via link" + user-type dropdown ("Full access") + [Invite]; member rows with
+  role ("Owner"))
+- `Archive` — `/archive/{teamHashid}` ("You are viewing archived items. Please restore
+  them to edit."; empty: "Archived content will appear here — Archiving projects,
+  storyboards, and scripts helps keep your workspace clean.")
+
+**Home page** (O):
+- **Projects panel** — "PROJECTS" header, "Select projects", Sort, Filter chips
+  ("Demo Project"); project row: "Demo Project — Active 6d ago" + "New project";
+  draggable reorder (i18n "Drag this to reorder projects")
+- **Item table** — "Search workspace ⌘K", [New], "All {n}" with type counts
+  ("2 Storyboards · 1 Scripts"), **view modes: Grid | Board | List** (Board = new
+  single-table view: "sortable, resizable columns and a Comments column"), "0 items
+  selected" bulk bar
+- Item cards (grid): name, type · project, "**Active {n} ago**" (last-active, not
+  last-saved — the Dec 2026 update), comment count ("7 comments" / "No comments"),
+  status pill ("In review" / "Draft")
+- **New updates panel** (O): "0 of 3 watched" — Overview 0:34 / Generating 0:32 /
+  Client review 1:01 (embedded lesson videos); per-feature "New" badges with
+  first-use popovers ("Learn more")
+- **What's new banner** (O, current): "Last active sort and a flexible List view —
+  Projects, storyboards and scripts now sort by when they were last active, not last
+  saved… — Included in your plan — Learn more" (dismissable)
 - Plan banner on Free: "Plan video projects from script to sign-off → [Compare Plans]"
-- Template strip (O): team templates (Commercial 16:9, Social Reels 9:16, Social
-  Square 1:1, Social Portrait 4:5, Animation 16:9, …) — "isFeatureAvailable: false"
-  on Free (templates = Studio-gated; §10)
+- Notifications toasts: "Project archived", "Project name saved"
 
 **Behavior** project rename/archive require team-admin (else §1.3 warning); project
-deletion → archive modal (`modals.archive`).
+deletion → archive modal (`modals.archive`). Templates are a **Team-view** (SPA-internal
+route `/templates` — server 404 on hard navigation; same for `/characters`): "Storyboard
+Templates — Build reusable templates to streamline your storyboarding workflow.";
+7 team templates with spec chips (doc 13 §1); "Upgrade Required — Use Storyboard
+Templates — Upgrade to **Team**" on Free.
 
 ---
 
@@ -213,32 +243,42 @@ checks `freeloader`/`isProfessionalFree` states — S).
 
 **Purpose** the main editor. **Entry** `/storyboards/{slug}/`.
 
-### 5.1 Header toolbar (O + S)
+### 5.1 Header toolbar (O — re-captured 2026-12-09)
 
-Left: back-to-dashboard, document name (double-click → inline rename; version suffix),
-status pill (storyboard status, e.g. "Review needed" — statuses are configurable, §10.3).
-Center: view tabs **Editor | Animatic** (`role=tablist`; the animatic tab also exists
-as an aria-hidden overlay copy — S, a gotcha for automation).
-Right: comments toggle, **Export** (aria-label `Export` — trusted click required, O),
-**Share storyboard** (aria-label), settings gear, team-logo toggle
-("Show Team logo on storyboard edit view").
+Breadcrumb "Team / Project / Storyboards". Left: document name + version chip ("v1") +
+status pill ("In review ▾" — `Change storyboard status:` menu) + total duration
+("0:32 Duration"). Right: ⋮ ("Storyboard options"), notification bell
+("Inbox and email notifications are on"), people, **[Export]**, **[Edit | Review]**
+view-mode toggle.
+Second toolbar: **[⊞ Storyboard | ☰ Shot list]** view toggle, zoom slider (– ● –),
+frame tools (right-aligned: add-frame, delete, expand, layout).
+Legacy tab note: the Editor/Animatic `role=tablist` (animatic as a tab, doc 08) is
+superseded in the current UI by the **Edit | Review** modes + **Storyboard | Shot list**
+views (animatic access still available — route `…/player/{n}`).
 
-### 5.2 Frame canvas (O)
+### 5.2 Frame canvas (O — re-captured 2026-12-09; redesigned)
 
-- Frames render as a grid of image cards; each shows: image (or empty state), frame
-  number, label text (per settings), status pill (per-frame status, colored), comment
-  badge count ("show_comment_badge"), word count (per settings), duration chip
-  (per settings)
-- **Add frame** — "+ Add Frame" tiles (`--color-surface-add_frame` token); bulk add
-  ("Add Blank Frames" modal: "Create a new storyboard from…" blank-canvas flow)
-- Frame card click → frame editor (§6). Frame drag to reorder.
-- Selection: multi-select ("N frames selected"), bulk status change, delete,
-  "N unsaved frames" indicator
-- Empty board: "Add Blank Frames" call-to-action (`storyboard.blankCanvas`)
-- **Onion skin** available when frames are selected/adjacent ("Toggle onion skin
-  (option + shift + 0)" / "not available")
+Frame grid (zoomable; 6-up at default on demo). Each frame card (top→bottom):
+1. **Image** (AI-generated; green dot top-right = AI-made, blue dot = other state;
+   comment badge bottom-left "2 +"; per-frame ⋮ menu top-right)
+2. **⚡ Refine** button + revision stepper (`< {n}/{total} >`) + lock icon
+   ("Lock frame image")
+3. **{number} {Label}** (e.g. "1 Box on the island")
+4. **Field stack** (per active `frame_fields`, with icons): 🎤 Voiceover, ✨ Action,
+   📷 **Shot** (type chip — free text, AI-written, colored), 👤 **Cast** (per-character
+   chips, color-coded: Sarah green / Alex orange / Sam blue / Leo purple),
+   🎧 Sound notes, 🖥 **Super** (on-screen text), ⏱ duration ("0:02.50")
+5. **⚡ Quick Generate ● {style}** bar (chevron opens the per-frame generator panel;
+   style chip shows the current style, e.g. "Sketch")
+- Selection bar (O): "Select all (⌘ + a)", "Delete (select a frame to delete it)",
+  "Open sidebar"; "N frames selected" / "N unsaved frames" indicators
+- **Shot list view** — same frames as a dense list (the Dec 2026 update's "Board"
+  table concept at storyboard level)
+- Empty board: "Add Blank Frames" call-to-action + "see what's possible" (bundle:
+  `addBlankFrames` / `seeWhatsPossible` buttons)
 - Contrast pre-flight (S, export): "Frame N contains text colours that may be hard to
   read…"
+- Status colors from the team status list (doc 13 §5); per-frame "Change status"
 
 ### 5.3 Right sidebar tabs (O + S)
 
@@ -426,50 +466,96 @@ frame counter "Frame N".
 
 ---
 
-## 10. Settings (account/team level)
+## 10. Settings (account/team level) — walked live 2026-12-09
 
-**Entry** user menu → full nav (S, complete list):
-**Home** · **New Storyboard** · **Plans & pricing** · **Settings** · **Email &
-profile** · **Billing & invoices** · **Invite people** · **Manage team** ·
-**Connections** · **Domain** · **Plan Usage** · **Partner program** · **Help docs** ·
-**Video tutorials** · **Community** · **Archive** · **Dev Plan Editor** (dev-only) ·
-**Log out**.
+### 10.0 Account menu (avatar button, S + O)
 
-### 10.1 Appearance (S + O)
+Top: user email + PlanTag (click → billing). Context block: onboarding-call flyover
+(eligible teams) or Free-plan lesson card (unwatched lessons, `PlanSlug==="v2026_free"`).
+Items: **Home** (`/`) · **Settings** (`/settings/account/profile`) · **Manage team**
+(`/settings/team/manage` or `/settings/team/{adminTeamId}/manage`) · Free plan:
+**Plans & pricing** (opens `inlinePricing` flyover) / paid: **Billing & invoices**
+(`/billing`) · **Connections** (`/settings/team/connections` — rendered only when
+`BoordsConfig.McpVisible`) · help block (`dIe`: Help docs / Video tutorials /
+Community / Partner program) · **Dev Plan Editor** (dev builds) · **Log out**
+(`/logout`). Mobile variant: same menu under a 36px banner (`IIe`); trialing plans get
+an [Upgrade] button in that banner.
+
+### 10.1 Settings hub (all pages walked, O)
+
+Shell: "Back to app" + two nav groups:
+- **{TEAM NAME}**: Users · Settings · Statuses · Sharing · Domain · Usage ·
+  **API & Webhooks** · Connections
+- **ACCOUNT**: Email & Profile · Billing · Security · Notifications · Other Teams
+
+**Users** (`/settings/team/manage`) — "ACTIVE TEAM MEMBERS (1) • SEATS USED (1/5)";
+"Invite via link" (shared invite link, §10.3) + **user-type dropdown ("Full access")**
++ [Invite]; member rows (avatar, name, email, role "Owner"). Invite wire:
+`POST /settings/team/{teamId}/invite.json {emails, role, projects_with_access}`.
+Form validations (i18n): "No valid email addresses found", "Please select a project to
+invite these users to", "Please select a user type for these users"; buttons [Continue
+/ Skip] or [Send invitations → "Sending…"]. Join: `/teams/join?token={invite_token}`
+→ `pre_signup_invitation` flyover.
+
+**Statuses** (`/settings/team/statuses`) — five built-in **categories** (bundle
+`Qoe`, O on board): `draft` "Draft" ("Not ready for anyone yet"; legacy "No
+status"/"None") · `in_progress` "In progress" ("Being worked on") · `review_needed`
+"In review" ("Waiting for feedback"; legacy "Review Needed") · `changes_required`
+"Changes requested" ("Feedback to act on") · `approved` "Approved" ("Signed off").
+Limits: **name max 40 chars, max 10 custom statuses per category**; endpoint
+`GET /api/dashboard/team/{id}/statuses` (`{statuses, can_manage, settings_url}`);
+`FB="__edit_statuses__"` edit affordance.
+
+**Sharing** (`/settings/team/sharing`) — team-level storyboard sharing defaults
+(paid feature `sharing_defaults`; "Sharing defaults saved/reset" toasts).
+
+**Domain** (`/settings/team/domain`) — branded subdomain `{name}.boords.com` (paid
+`subdomain`; `admin_domain`; `POST /api/subdomain/{team_id}` + `/verify`).
+
+**Usage** (`/settings/team/usage`) — "Plan usage — Free plan — Compare plans";
+**"Plan limits"** meters (O): "Team members — 5 included on this plan — **1 of 5** —
+Manage team" · "Active storyboards — 5 included on this plan — **1 of 5**".
+
+**API & Webhooks** (`/settings/team/api`) — public `bap_…` keys (Owner/Admin; shown
+once; optional expiry; actions attributed to the creator) + webhook targets.
+
+**Connections** (`/settings/team/connections`) — **Slack** (per-team; O: "Slack
+isn't set up for this team" + [Install]; `GET /api/notifications/slack_connection`) +
+MCP (AI-agent integration; gated by `BoordsConfig.McpVisible`).
+
+**Email & Profile** (`/settings/account/profile`) — "Name & Tax Information" (Name,
+**Country of Residence** — Stripe tax); "Email Address" (per-sign-in-method display,
+e.g. "Signs in with {google-email}"); **Profile Image** ("JPG or PNG, less than
+1MB"); **AI Settings**: "Enable AI tools (Required for Script Import and Boords
+Agent)" + "Enable AI image generator" (per-user toggles); **Delete account**
+("Deleting your account is permanent. It removes your Boords account and all of its
+data, and there is no way to undo it." — re-auth per auth method: password /
+password+2FA / Google email-link "…works for one hour").
+
+**Billing** (`/billing`) — plan cards + checkout (doc 02 pricing table; "Get {Plan}"
+→ `/checkout/v2026_{plan}/{monthly|yearly}` → Stripe payment link).
+
+**Security** (`/settings/account/twofactor/new`) — 2FA setup; on Free: "Upgrade
+Required — Get Two-Factor Authentication — Upgrade to **Team** to get an additional
+layer of security for you and your team." (Team-plan gate; the feature-matrix name is
+`twofactor`/`studio`).
+
+**Notifications** (`/settings/account/notification`) — **Email notifications**:
+"New comments on storyboards and scripts" · "@mentions and replies to your comments";
+**Inbox notifications**: "You always see mentions, replies, and status changes on
+your comments. To get every comment on a storyboard, script, or project, **follow it
+from its bell**." + "Auto-follow new storyboards I add" · "Auto-follow new scripts I
+add" (**follow/watch model** — also `project_notification_preference{watch_in_app,
+email_for_comments}` in the projects API); **Slack DM notifications**: "Get Slack DMs
+for inbox notifications: mentions, replies, comment status changes, and comments on
+storyboards and scripts you follow."
+
+**Other Teams** — team switcher management.
+
+### 10.2 Appearance (S + O)
 
 Theme picker: **Light | System | Dark** (dark is the live default in the demo — O,
 `dark` class on body; tokens in doc 12).
-
-### 10.2 Invite people (O + S, complete)
-
-Form: email address(es), **User type** dropdown ("Choose user type…" — team member
-classes; "Help doc" link), **Invite to project** optional ("Will give access to all
-storyboards within this project"; "Choose a project…"), buttons [Continue / Skip]
-(compact) or [Send invitations → "Sending…"].
-Validations (exact): "No valid email addresses found", "Please select a project to
-invite these users to", "Please select a user type for these users".
-**Shared invite link** toggle: "Allow people to join your team with a private link" →
-"Team invite link enabled" ("Share this link with people you want to join your team.
-New members will be able to see all team storyboards."); link copied → "Link copied to
-clipboard" / "Unable to copy link".
-Join: `/teams/join?token={invite_token}` → `pre_signup_invitation` flyover ("{sender}
-has invited you to join {team}").
-
-### 10.3 Other pages (routes S; internals open)
-
-- **Statuses** — custom frame/storyboard statuses (CRUD; values seen live:
-  `review_needed` category strings)
-- **Manage team** — members, roles, removal (`teamManagement` i18n, 11 strings)
-- **API keys** — `X-API-KEY` header auth for the internal API (O in captures)
-- **Notifications** — account-level comment/email notification defaults
-- **Domain** — branded subdomain (paid `subdomain` feature; `admin_domain` field;
-  `POST /api/subdomain/{team_id}` + verify)
-- **Plan Usage** — token/limit usage meters
-- **Connections** — integrations (Sheets, Figma-class; S)
-- **Billing & invoices** → Stripe-hosted `/billing/stripe`; billing alert banner
-  "[ACTION NEEDED] Please complete your most recent payment"; past-due grace
-  ("access restricted on a date")
-- **Email & profile** — name, email (Postmark **Rebound** widget), password, 2FA
 
 ---
 
@@ -513,26 +599,26 @@ has invited you to join {team}").
 
 ---
 
-## 13. Coverage matrix
+## 13. Coverage matrix (state 2026-12-09)
 
 | Surface | Read/interacted | Live-captured requests | Static-complete | Notes |
 |---|---|---|---|---|
 | Login | O | O | S | Google exchange not captured |
 | Signup/onboarding | — | — | S | full copy; not run (needs new account) |
-| Dashboard | O | O | S | |
-| Board canvas/frames | O | O | S | |
+| Dashboard (new IA) | O | O | S | Home/Assets/Activity/Team/Archive, Grid/Board/List, ⌘K, lessons |
+| Board canvas/frames (new UI) | O | O | S | Quick Generate, Shot/Cast chips, Edit/Review, Storyboard/Shot list |
 | Frame editor | O | O | S | full toolbar/shortcuts |
-| AI generator | O (1 live gen) | O | S | full mode/style/resolution lists open |
-| Image library | O | O | S | |
+| AI generator | O (1 live gen) | O | S | **option lists CLOSED** (doc 07: providers/styles/modes/qualities); Quick Generate panel UI not re-opened |
+| Image library / Assets | O | O | S | folders (Props/Locations/Characters/Unfiled), Playground |
 | Animatic | O | O | S | MP4 render API open |
 | Export PDF/Slides | O (PDF executed) | O | S | |
 | Job panels (Images/AE/PR) | — | — | S | paid; not executed |
 | Share modal | O | O | S | team-access tab API open |
 | Guest review | O (incognito) | O | S | |
-| Settings: comments/appearance/storyboard | O | O | S | |
-| Settings: statuses/keys/notifications/domain | — | — | S (routes+copy) | pages not walked — open |
-| Billing/checkout | — | — | S (routes+copy) | pages not visited — open |
-| Admin panel | — | — | — | not probed — open |
+| Settings (all 13 hub pages) | **O** | **O** | S | walked 2026-12-09; invite wire S |
+| Billing/checkout | **O** | **O** | S | pricing table + Stripe payment-link flow |
+| Admin panel | O | O | — | `/admin` → 404 (documented) |
 | Script editor | O | O | S | |
-| Templates | O (strip) | O | S (ids) | Studio-gated content open |
-| Lessons/Help | O (pills) | — | S | |
+| Templates (7, full specs) | **O** | **O** | S | Team-plan-gated (not "Studio") |
+| Activity/Archive/People views | **O** | **O** | S | |
+| Lessons/Help | O (pills + panel) | — | S | |

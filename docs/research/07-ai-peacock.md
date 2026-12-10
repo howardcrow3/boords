@@ -3,13 +3,18 @@
 The most complete gap closed by live capture: a real generation was executed
 (prompt filled + Generate clicked, 2026-12-02) and the full protocol observed.
 
-## Headline finding
+## Headline finding (updated 2026-12-09)
 
-**Peacock is a wrapper around OpenAI image models.** The generation request explicitly sends
-`provider: "openai"`, and the response returns
-`resolved_provider: "openai"`, `resolved_model: "gpt-image-2.5-flare"` — matching the UI
-model selector label **"GPT Image 2.5 Flare"**. No proprietary model in the loop
-(inferred: "Flare" is their tier/variant name for the gpt-image-2.5 class).
+**Peacock is the image-CDN + generation-orchestration layer of a multi-provider AI
+stack.** The December 2 live run went `provider: "openai"` →
+`resolved_model: "gpt-image-2.5-flare"` (the free plan's explicit provider), but the
+bundle reveals the full 2026 stack: **fal.ai is the primary rendering backend** (Sketch/
+Editorial/Cine HD/Natural/Dynamic/Anime/Doodle/Vector/Grain/Comic/Commercial styles all
+map to fal models — nano-banana-2, flux/krea, juggernaut-flux, flux-lora, recraft/v3 —
+with Boords' own style/character LoRAs in public S3), with **Gemini (Nano Banana 2)** and
+**OpenAI (GPT Image 2.5 Flare free / Sunburst paid)** as customer-selectable alternatives,
+and an automatic **"Specialist"** (fal) path that adds a shot-type-aware `camera` mode.
+No proprietary model in the loop.
 
 ## Generation protocol (observed, frame 32287583)
 
@@ -107,17 +112,81 @@ Then the client re-fetches `GET /api/tokens/{team_id}` (7) and loads the two ima
   lesson); `reference_asset_ids` ⇒ direct asset references; `use_source_image` ⇒ image-to-image.
 - Frame stores the last used `generator_preferences {style, camera, prompt}` + `seed`.
 
-## UI modes (observed in the frame editor)
+## The full 2026 generation stack (static — bundle `providerData`/`styleData`, 2026-12-09)
 
-- Tabs: **Canvas | Camera | Restyle** (two groups), plus **Sketch** ("Draw to sketch the
-  layout") and **Auto** (build prompt from frame fields).
-- `Start from: Blank canvas` (other start sources unobserved).
-- `generation_mode: "canvas_create_text"` observed (text-to-image); other modes inferred
-  from UI: refine/restyle, sketch-to-image, image-to-image.
-- **Style** (observed value `"sketch"`; UI previews named `peacock/{doodle|sketch|krea}.jpg`
-  — "krea" suggests krea.ai as another upstream model option, unverified) + **model**
-  ("GPT Image 2.5 Flare") + **resolution** (`"0.5K"` observed; higher tiers unobserved) +
-  **camera** (shot size from the Shot dropdown: wide shot, close up, low angle, …).
+### Providers (`providerData`)
+
+| Provider | value | selectable | latency | Free plan | modes | qualities | max input images |
+|---|---|---|---|---|---|---|---|
+| **Auto** (automatic routing) | `auto` | no (system) | — | ✓ | standard, reference, restyle | auto…max | 6 |
+| **Gemini — "Nano Banana 2"** | `gemini` | yes | ~20s | ✓ | standard, reference, restyle | auto | 6 |
+| **OpenAI — "GPT Image 2.5 Flare"** | `openai` | yes | ~30s | **yes** (`available_on_free_plan`) | standard, reference, restyle | auto…max | 16 |
+| **OpenAI — "GPT Image 2.5 Sunburst"** | `openai_sunburst` (model `gpt-image-2.5-sunburst`) | yes | ~60s | no | standard, reference, restyle | auto…max | 16 |
+| **"Specialist"** (fal.ai) | `fal` | no (automatic only) | — | — | standard, reference, restyle, **camera** | auto | 5 |
+
+- All aspect ratios: `1:1, 4:5, 9:16, 4:3, 16:9, 1.85:1, 2.4:1` (same set on every provider).
+- Quality scale: `auto, low, medium, high, xhigh, max` (Gemini/fal expose `auto` only —
+  the backend picks).
+- **Modes** (per-style `provider_compatibility`): `standard` (text→image), `reference`
+  (reference-image guided), `restyle` (restyle an existing image), `camera` (fal/Specialist
+  only — shot-type aware).
+- The December 2 live run (`provider: "openai"` → `gpt-image-2.5-flare`) was the
+  free-plan's explicit provider; "Auto"/"Specialist" route server-side — the "Specialist"
+  label is Boords' name for its fal.ai-optimized path (character LoRAs, camera mode).
+
+### Styles (`styleData` — 12 customer-selectable; complete)
+
+| Label | value | upstream model | Notes |
+|---|---|---|---|
+| **Sketch** (default + fallback) | `sketch` | fal-ai/nano-banana-2 | "Generate traditional storyboard-style sketches."; monochrome output; 60 inference steps; huge negative prompt; legacy aliases `lino`, `line-art`, `lora-ink` |
+| **Editorial** | `krea` | fal-ai/flux/krea | "Generate aesthetic photographic images."; legacy `lora-cinematic`, `cinematic` |
+| **Cine HD** | `default` | rundiffusion-fal/juggernaut-flux/base | "…high-definition cinematic images with dynamic camera and composition."; legacy `juggernaut-pro` |
+| **Natural** | `realistic` | fal-ai/flux-lora | "early 2010s snapshot photo captured with a phone and uploaded to facebook" LoRA; **character LoRA support**; legacy `photographic` |
+| **Dynamic** | `storyboard` | fal-ai/flux-lora | "Stylised images with characterful people and scenes. Good for movement and action."; `FLUX_storyboard_sketch.safetensors`; character LoRA (actor scale 0.7) |
+| **Anime** | `lora-anime` | fal-ai/flux-lora | Ghibli LoRA (`ghibli.safetensors` — "studio ghibli, anime style"); character LoRA |
+| **Doodle** | `doodle` | fal-ai/recraft/v3 | param `vector_illustration/line_art`; "Simple vector-style images." |
+| **Vector** | `vector` | fal-ai/recraft/v3 | param `vector_illustration`; "Clean vector illustration style with smooth lines and flat colors." |
+| **Grain** | `grain` | fal-ai/recraft/v3 | param `digital_illustration/grain`; **color palette** |
+| **Comic** | `comic-book` | fal-ai/recraft/v3 | param `digital_illustration`; **color palette** |
+| **Commercial** | `commercial` | fal-ai/recraft/v3 | param `realistic_image/enterprise`; **color palette** |
+| **Any** | `none` | fal-ai/nano-banana-2 | "Describe the look you want in your prompt, or use reference images to guide the style." (no style enforcement) |
+
+- Style resolution algorithm (`resolveImageStyle`): requested value → `resolves_to`
+  (retired styles redirect) → exact → `legacy_aliases` → fallback (Sketch); reasons
+  `retired | current | legacy_alias | unknown | default`.
+- **LoRAs are hosted in public S3**: `boords-loras.s3.us-east-1.amazonaws.com/`
+  (`style-loras/FLUX.1-dev_AmateurSnapshotPhoto_v15_by-AI_Characters_fp16.safetensors`,
+  `FLUX_storyboard_sketch.safetensors`, `ghibli.safetensors`).
+- **Character consistency** = per-character LoRAs: styles with `has_character_lora`
+  attach an actor LoRA per cast member (`actor_lora_scale`); this is what powers the
+  per-frame **Cast** chips (Sarah/Alex/Sam/Leo on the demo board, color-coded) and the
+  "Use in Shot" character flow ("1. Click 'Use in Shot' to add to the generator, 2. Add
+  more characters if needed, 3. Describe your scene and how characters interact").
+
+### generation_mode (POST values — complete)
+
+```
+canvas_create_text            prompt → image (observed live)
+canvas_refine                 use_source_image=true (refine the current image)
+canvas_create_marked_layout   annotated upload ("Layout marks override shot type")
+```
+
+### Shot type
+
+**Free-form text, not a preset** (no preset array in the bundle): the "Shot" frame field
+is AI-written (demo values: "Wide through doorway", "Insert", "Low angle", "Extreme
+wide", "Over the shoulder", "Profile", "Top-down insert", "Through the window",
+"Reverse angle"). Display: `Shot type: {value || "Auto"}`; consumed by the fal
+`camera` mode.
+
+### UI (2026 board — observed 2026-12-09)
+
+The generator surfaced per-frame on the board: **⚡ Quick Generate ● {style}** bar at
+the bottom of every frame card (chevron opens the full panel), plus per-card **Refine**
+button, revision stepper (`< 1/1 >`), and **Lock frame image**. Frame cards show the
+full AI field set: Voiceover (mic), Action (sparkle), **Shot** (camera chip), **Cast**
+(person chips), Sound notes (headphones), **Super** (monitor — on-screen text field),
+duration (clock).
 
 ## Tokens & cost
 
@@ -143,10 +212,14 @@ Then the client re-fetches `GET /api/tokens/{team_id}` (7) and loads the two ima
 - Seeded examples: `/default-examples/{set}/{uuid}-small.jpg` (set `alder` = the demo
   storyboard's frames; `/default-examples/library/{uuid}-…` = demo reference assets).
 
-## Open questions
+## Open questions (2026-12-09)
 
-- Full `generation_mode` / style / model / resolution option lists (only one of each observed).
+- ~~Full generation_mode / style / model / resolution option lists~~ — **CLOSED** (this
+  doc: complete `providerData` + `styleData` from the bundle; `generation_mode`
+  derivation in code; shot type = free text).
 - Whether "Auto" mode assembles the prompt server-side or client-side (the request carries
   the final prompt, so either is possible).
 - `queue_position` semantics under load (always null in the run).
 - Image-to-image / sketch input formats (file upload → which endpoint).
+- Per-style resolution/quality defaults on the Auto path (bundle gives the scale; the
+  routing decision is server-side).

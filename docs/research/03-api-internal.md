@@ -18,6 +18,15 @@ use slugs/hashids).
 | `GET /api/dashboard/team/{id}/statuses` **O** | `{statuses[5], can_manage, settings_url}` |
 | `GET /api/dashboard/team/{id}/library_assets`, `…/library_asset_folders` **S** | |
 | `GET /api/dashboard/storyboards/{id}/breadcrumb` **O** | `{data:{attributes:{project_hierarchy:{id,name,slug,parent}, team_name, team_id}}}` |
+| `GET /api/dashboard/templates/{team_hashid}` **O** | team templates (7 on demo; specs in doc 13/11) |
+| `GET /api/dashboard/archive/{team_id}` **O** | archived items (`/archive/{teamHashid}` page) |
+| `GET /api/dashboard/team/{hashid}` **O** | team by **hashid** variant (library/manage pages) |
+| `GET /api/teams/{team_id}/events?from={ISO}&to={ISO}` **O** | **team activity feed** (`/activity/{teamHashid}` auto-loads a 30-day window: `?from={now-30d}&to={now}`) |
+| `GET /api/dashboard/projects/{id}` **O** | single project |
+| `GET /api/dashboard/projects/{id}/scripts` **O** | project's scripts |
+| `GET /avatar/{user_id}/user` **O** | user avatar |
+| `GET /api/notifications/unread_count` **O** | bell badge (fetched on every page load) |
+| `GET /api/notifications/slack_connection?team_id={id}` **O** | Slack integration state (notifications page: "Slack isn't set up for this team" + Install) |
 | `GET /account/me.json` **O** | account: `id, name, email (redacted here), authentication_token (redacted), first_name, username, account_type:"video", icp_segment:"mass", active_project_count, quiz_items{isAi, selectedStyle:"sketch", onboardingRole, onboardingProduct, onboardingComplete, onboardingIndustry, onboardingTeamSize, …}, admin_team_ids[], has_full_collaboration, is_confirmed, is_receiving_comment_notifications` |
 
 ## Storyboards
@@ -96,18 +105,40 @@ into a storyboard/script. (Behaviors unobserved — see doc 10.)
 `POST /api/image_uploads` · `POST /api/custom_storage_uploads`
 Direct browser uploads also go to Cloudinary (doc 08).
 
-## Billing / subscription lifecycle **S**
+## Billing / subscription lifecycle (S + observed 2026-12-09)
 
 `GET /api/me` · `POST /api/pause` (+ `POST /api/pause/{uid}`) · `POST /api/cancel`
 (+ `POST /api/cancel/{uid}`) · `GET /api/billing/annual_upgrade_offers.json`
-Checkout UI routes: `/checkout/{plan}/{monthly|yearly}`, `/checkout/credits`, `/checkout/hosted`.
-(Payment provider unobserved.)
 
-## Team / subdomain / invitations **S**
+**Provider = Stripe** (confirmed live):
+- `GET /api/billing/customer` **O** — Stripe customer (fetched on `/billing` + checkout)
+- `GET /api/billing/plan/v2026_{plan}/{monthly|yearly}` **O** — plan detail for checkout
+- `/billing` **O** — in-app plan page; "Get {Plan}" → `/checkout/v2026_{plan}/{monthly|yearly}`
+- `GET /checkout/v2026_{plan}/{monthly|yearly}` **O** — **redirects to a Stripe-hosted
+  payment link** `checkout.stripe.com/g/pay/cs_live_…` (live mode; promo "Apply",
+  address-based tax, "Eligible for a refund" on the Stripe page). Frequency segment is
+  required — bare `/checkout/v2026_solo` renders an "Invalid Plan" page.
+- `/billing/stripe` **S** — Stripe-hosted customer portal; `/checkout/credits` **S** —
+  AI token top-ups; `/checkout/hosted` **S**
+
+## Team / subdomain / invitations (S + observed 2026-12-09)
 
 `GET /api/teams/{id}` · `POST /api/subdomain/{team_id}` · `POST /api/subdomain/{team_id}/verify`
-· `POST /settings/team/{team_id}/invite.json` · `POST /settings/team/{team_id}/invite/{membership_id}.json`
+· `POST /settings/team/{team_id}/invite.json` — wire format **S**:
+`{emails: JSON.stringify([...]), role, projects_with_access: [...]}`
+· `GET /settings/team/{team_id}/invite/{membership_id}.json` **S**
 · `GET /invitations/{id}/resend.json` · `GET /users/{id}`
+
+## Settings pages (routes observed 2026-12-09; all 200)
+
+Team scope: `/settings/team/manage` (Users), `/settings/team/general` (Settings),
+`/settings/team/statuses`, `/settings/team/sharing` (sharing defaults),
+`/settings/team/domain`, `/settings/team/usage`, `/settings/team/api` (API & Webhooks),
+`/settings/team/connections` (Slack + MCP; item rendered only when
+`BoordsConfig.McpVisible`).
+Account scope: `/settings/account/profile` (Email & Profile), `/billing` (Billing),
+`/settings/account/twofactor/new` (Security), `/settings/account/notification`
+(Notifications), "Other Teams". (Sub-page contents: doc 11 §10.)
 
 ## Direct-download job API (server-side exports — doc 08) **S**
 

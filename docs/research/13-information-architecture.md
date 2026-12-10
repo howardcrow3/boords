@@ -12,8 +12,13 @@ Team (1127811, slug 7QFYdn7)
 │   authentication_token, Rebound email settings, notification prefs, theme)
 ├── Invitations (email + user_type + optional project scope; token-based join links)
 ├── Subdomain (admin_domain, paid)
-├── Templates (7 on demo: Commercial 16:9, Social Reels 9:16, Social Square 1:1,
-│   Social Portrait 4:5, Animation 16:9, …; ids + field sets; Studio-gated)
+├── Templates (7 on demo — full specs O 2026-12-09; **Team-plan-gated**):
+│   Animation (16x9, 5 fields, 12 frames) · Commercial (16x9, 5, 12) ·
+│   Short Film (16x9, 4, 24) · Social Portrait (4:5, 5, 8) · Social Reels (9:16, 5, 6)
+│   · Social Square (1x1, 5, 8) · Training Video (16x9, 5, 18)
+│   + "New Template" (name → create); `GET /api/dashboard/templates/{team_hashid}`
+├── Characters (cast: Sarah/Alex/Sam/Leo on demo; per-character LoRAs for AI
+│   consistency; "Use in Shot" flow; asset-library "Characters" folder)
 ├── API keys (X-API-KEY)
 ├── Team logos / branding
 └── Projects (1356243, slug e5xxwk-demo-project)
@@ -73,26 +78,45 @@ channels key off numeric ids (doc 06).
 
 ## 3. Route tree (complete as known)
 
-### App (auth required)
+### App (auth required) — walked 2026-12-09
 ```
-/                          dashboard ("Project Dashboard")
+/                          dashboard home (Home view)
+/library/{teamHashid}      Asset Library (Assets) [+ /playground — needs ai_image_generator_enabled]
+/activity/{teamHashid}     team activity feed (30-day window default)
+/people/{teamHashid}       team members (Team)
+/archive/{teamHashid}      archived items
+/templates                 SPA-internal view (server 404 on hard nav; pushState+popstate)
+/characters                SPA-internal view (server 404; character pipeline — "Use in Shot")
 /projects…                 (project views)
-/templates/{hashid}        template views (Studio-gated)
 /teams/join?token=…        invite join
-/storyboards/{slug}/       board
-/storyboards/{slug}/frame/{n}    frame editor (client state)
+/storyboards/{slug}/       board (Edit | Review modes; Storyboard | Shot list views)
 /storyboards/{slug}/player/{n}   animatic player (client state)
 /storyboards/{slug}/export-pdf   PDF export modal (also Cmd+S/P, #export hash)
-/settings/team/{id}/…      team settings pages (statuses, members, keys,
-                           notifications, domain, usage, connections)
-/account…                  account settings (profile, email, password, 2FA,
-                           notifications, appearance)
-/billing                   billing (→ Stripe)
-/billing/stripe            Stripe-hosted billing page
-/checkout/{plan}[/{monthly|yearly}]   checkout (plan = v2026_* slugs)
-/checkout/credits          AI-token credit purchase
+(frame editor = pure client state; /frame/{n} is a server 404)
+
+Settings hub (all 200):
+/settings/team/manage      Users (members + invite)
+/settings/team/general     Settings (team general)
+/settings/team/statuses    Statuses
+/settings/team/sharing     Sharing defaults (paid)
+/settings/team/domain      Domain (paid subdomain)
+/settings/team/usage       Usage (plan-limit meters)
+/settings/team/api         API & Webhooks
+/settings/team/connections Connections (Slack + MCP; McpVisible-gated)
+/settings/account/profile  Email & Profile (tax info, avatar, AI toggles, delete)
+/settings/account/password  password change
+/settings/account/twofactor/new  Security (2FA; Team-plan-gated)
+/settings/account/notification  Notifications (email/inbox/slack, follow prefs)
+/settings/account/membership    Other Teams
+
+Billing:
+/billing                   in-app plan page (4 plan cards)
+/billing/stripe            Stripe-hosted customer portal
+/checkout/v2026_{plan}/{monthly|yearly}   → redirects to Stripe payment link (freq REQUIRED)
+/checkout/credits          AI-token top-up
+/checkout/hosted           hosted checkout
 /confirm/:plan/:frequency  checkout confirm
-/admin/*                   internal panel (not probed; expect permission-gated)
+/admin                     → 404 (probed 2026-12-09; title empty)
 ```
 
 ### Public (no auth)
@@ -119,33 +143,48 @@ peacock.boords.com                  image CDN (Peacock = AI-image wrapper, doc 0
 
 ## 4. Navigation model
 
-- **App shell**: top banner `3em` (`--layout--banner--height`) with team switcher,
-  search, notifications bell, user menu; full-height app below
-- **Dashboard**: project list (left) ↔ content (right); Personal/Team project tabs
-- **Board**: header toolbar (back, title+version+status, view tabs Editor|Animatic,
-  comments, Export, Share, settings, logo toggle) + canvas + right sidebar `420px`
-  (Settings | Comments | Activity tabs)
+- **App shell (2026-12)**: left icon rail (team switcher, Home/Assets/Activity/Team/
+  Archive, help, "What's new?") + top banner `3em` (`--layout--banner--height`) with
+  breadcrumb, notifications bell, user menu; ⌘K workspace search
+- **Dashboard**: projects panel (left; draggable reorder; Select/Sort/Filter) ↔ item
+  table (Grid | Board | List views; last-active sort; comment counts; status pills)
+- **Board (2026-12)**: header (breadcrumb; title + version + status menu + duration;
+  options, bell, people, Export, **Edit | Review** modes) + toolbar
+  (**Storyboard | Shot list**, zoom slider, frame tools) + frame grid (image, Refine +
+  revision stepper + lock, label, field stack with Shot/Cast chips, Quick Generate bar)
+  + right sidebar `420px` (Settings | Comments | Activity tabs, "Open sidebar")
 - **Sidebar settings** → 4 sub-tabs: Storyboard, Activity, Comments, Script Editor
+- **Follow model**: storyboards/scripts/projects followable "from their bell" → inbox
+  notifications; per-project `project_notification_preference{watch_in_app,
+  email_for_comments}`; auto-follow prefs for new items (account notifications)
 - **Modals** for: new storyboard/project, move, archive, share, exports (PDF/Slides),
   lessons, lockouts
 - **Guest shell**: same board layout, no left nav, "Made with" badge, limited
   interactions (comment if allowed)
 
-## 5. Status & version vocabulary
+## 5. Status & version vocabulary (updated 2026-12-09)
 
-- **Storyboard status** (O): `review_needed` (display "Review needed") — category
-  string; team-configurable statuses (settings page) with colors from the
-  field-option/semantic scales
+- **Status categories** (bundle `Qoe`; team-customizable within limits): `draft`
+  "Draft" ("Not ready for anyone yet") · `in_progress` "In progress" · `review_needed`
+  "In review" ("Waiting for feedback") · `changes_required` "Changes requested" ·
+  `approved` "Approved" ("Signed off"); each category carries legacy label aliases
+  (e.g. review_needed ← "Review Needed"); **limits: name ≤ 40 chars, ≤ 10 custom
+  statuses per category**
+- **Storyboard status** (O): `review_needed` (display "In review") on the demo
 - **Frame status**: per-frame, same vocabulary, colored pills
 - **Versions**: append (`version_count` increments), `version_number`,
   `newest_version`, `versions[]`; share toggle "Show version number"; comments on old
   versions toggle
 - **Generation states** (AI): pending → `gc:{uuid}` → resolved → revision created →
-  applied/superseded (append-only; applied revision is the frame image)
+  applied/superseded (append-only; applied revision is the frame image); per-frame
+  `generator_processing` / `generator_error` / sidekiq worker id; image **lock**
+  prevents overwrite
 - **Audio states**: none → uploading → "Processing sound file…" (Lambda) → ready /
   failed ("Restart processing")
 - **Export job states**: (direct) starting → adding frames → preparing → completed
   (url) | failed (→ email) | canceled; (email) link expires in 24h
+- **Subscription states**: active / past_due / unpaid / trialing / canceled (+
+  paused/incomplete; `freeloader`, `isProfessionalFree`, `is_expired_trial`)
 
 ## 6. Realtime topology (doc 06, 8 channel families)
 

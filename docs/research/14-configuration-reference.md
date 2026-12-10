@@ -117,29 +117,31 @@ Field values (denormalized columns), status (from team status list), duration (m
 camera-movement overlay (zoom in/out, tilt up/down, pan left/right — one per frame,
 removable), background image + fill, layers (draw/text/shape), group_id.
 
-## 7. Team settings
+## 7. Team settings (walked 2026-12-09)
 
 | Surface | Settings |
 |---|---|
-| Members | roles (admin/member…), invite (email + user type + optional project scope), shared invite link toggle (public join), removal |
-| Statuses | custom status list (name + color) for frames/storyboards |
-| API keys | create/revoke (X-API-KEY auth) |
-| Notifications | account-level comment/email defaults |
-| Domain | branded subdomain `{name}.boords.com` (paid `subdomain`; `admin_domain`; verify flow) |
-| Templates | team templates (name, aspect ratio, field set; 7 on demo) — Studio-gated |
+| Users (`/settings/team/manage`) | roles ("Owner", "Full access" user type…), invite (emails + user type + optional project scope; `POST …/invite.json {emails, role, projects_with_access}`), **shared invite link** ("Invite via link" — public join), seat meter ("SEATS USED (1/5)"), removal |
+| Statuses (`/settings/team/statuses`) | 5 built-in categories (draft / in_progress / review_needed / changes_required / approved, each with description + legacy aliases) + **≤10 custom per category, name ≤ 40 chars**; `GET /api/dashboard/team/{id}/statuses` |
+| Sharing (`/settings/team/sharing`) | team-level storyboard sharing defaults (paid `sharing_defaults`) |
+| API & Webhooks (`/settings/team/api`) | public `bap_…` keys (Owner/Admin, shown once, optional expiry) + webhook targets |
+| Connections (`/settings/team/connections`) | **Slack** (per-team install; DM notifications), **MCP** (AI-agent; `BoordsConfig.McpVisible`) |
+| Domain (`/settings/team/domain`) | branded subdomain `{name}.boords.com` (paid `subdomain`; `admin_domain`; verify flow) |
+| Usage (`/settings/team/usage`) | plan-limit meters (members, active storyboards) + "Compare plans" |
+| Templates | 7 team templates (aspect/fields/frames specs — doc 13) — **Team-plan-gated** |
 | Branding | team logo (used on covers, editor toggle) |
 | AI tokens | balance display (8 on Free); credit purchase (`/checkout/credits`) |
-| Connections | integrations (Sheets, etc.) |
 
-## 8. Account settings
+## 8. Account settings (walked 2026-12-09)
 
 | Surface | Settings |
 |---|---|
-| Email & profile | name, email (Rebound/Postmark widget), password (change/reset), 2FA (code field appears in destructive confirmations), account deletion (password/2FA/email-link re-auth) |
-| Notifications | comment/email notification defaults |
-| Appearance | theme (doc 12) |
-| Plan Usage | token + board/frame limit meters |
-| Billing | Stripe-hosted (`/billing/stripe`); plan, frequency (monthly/yearly), invoices; billing-alert banner "[ACTION NEEDED]…" on past-due |
+| Email & profile | **Name & Tax Information** (name, **Country of Residence** — Stripe tax), email display per sign-in method, profile image (JPG/PNG < 1MB), **AI Settings: "Enable AI tools (Required for Script Import and Boords Agent)" + "Enable AI image generator"** (per-user), account deletion (password / password+2FA / Google email-link re-auth; "…works for one hour") |
+| Security (2FA) | TOTP setup at `/settings/account/twofactor/new` — **Team-plan-gated** on Free ("Upgrade to Team…") |
+| Notifications | **Email**: new comments on storyboards & scripts; @mentions & replies. **Inbox**: follow-based (follow storyboards/scripts/projects "from their bell"; auto-follow new storyboards/scripts I add). **Slack DMs** (per team; mentions/replies/status changes/comments on followed items) |
+| Appearance | theme: Light / System / Dark (doc 12) |
+| Billing | in-app plan page (`/billing`) + Stripe customer portal (`/billing/stripe`); plan, frequency (monthly/yearly — yearly "Save 33%"), invoices; billing-alert banner "[ACTION NEEDED]…" on past-due |
+| Other Teams | team membership management |
 
 ## 9. App-level constants (BoordsConfig, C in shell)
 
@@ -152,6 +154,7 @@ removable), background image + fill, layers (draw/text/shape), group_id.
 | `signups` | 5014 | signup funnel id |
 | plan slugs | `v2026_free/solo/pro/team/agency` | 2026 lineup (doc 02) |
 | `newCustomerOffer` | (flag) | new-customer pricing offer |
+| `McpVisible` | (flag) | shows the Connections (MCP) settings item in the account menu |
 
 ## 10. Client-local state (localStorage, S)
 
@@ -161,12 +164,19 @@ removable), background image + fill, layers (draw/text/shape), group_id.
 
 ## 11. Free-plan limit catalog (what limits exist on Free)
 
+**Observed on the Usage page (2026-12-09):**
+- **Team members**: 5 included (1 of 5 used on demo)
+- **Active storyboards**: 5 included (1 of 5 used on demo)
+
+**From code/captures:**
 - **AI image tokens**: 8 one-time (team)
+- **AI provider**: only GPT Image 2.5 Flare (`available_on_free_plan: true`); Sunburst
+  and quality > auto are paid
 - **Image uploads**: rate-limited ("maximum allowed images uploaded for free users…
   try again in {timeRange} seconds")
 - **Boards/frames**: `frame_limit` / `limitReached` modals (free-plan limits apply
   unless `isProfessionalFree`/`freeloader` states)
 - **Watermarks** on exports + guest page
 - **Gated features** (31-feature matrix, doc 02): e.g. `bulk_export`, `mp4`,
-  `hide_watermarks`, `subdomain`, templates, passphrase, sharing defaults, PowerPoint
-  slides, MP4, past-due/timing gates
+  `hide_watermarks`, `subdomain`, templates (Team), 2FA (Team), passphrase, sharing
+  defaults, PowerPoint slides, MP4, past-due/timing gates
